@@ -2,7 +2,7 @@
 
 ## Preface
 
-This is a day-by-day record of a project that ran from 29 November to 8 December 2026. The question was the tensor rank of two small, highly symmetric tensors: the cross product on ℝ⁷, written ×₇ (a 7 × 7 × 7 tensor), and octonion multiplication, written 𝕆 (8 × 8 × 8). The author set the direction, chose among options and decided when to stop. Claude, an AI system, did the computing, the proofs and the record keeping, sometimes as one session, sometimes as several sessions or a team of agents. The journal follows the project's own ledger and notes. It keeps the dead ends, the faulty controls and the corrections. Results are marked as proved or numerical exactly as the notes mark them. A number marked "numerical" is evidence from floating-point searches, not a proof.
+This is a day-by-day record of a project that ran from 29 November to 8 December 2026, with a last entry on the night it was published. The question was the tensor rank of two small, highly symmetric tensors: the cross product on ℝ⁷, written ×₇ (a 7 × 7 × 7 tensor), and octonion multiplication, written 𝕆 (8 × 8 × 8). The author set the direction, chose among options and decided when to stop. Claude, an AI system, did the computing, the proofs and the record keeping, sometimes as one session, sometimes as several sessions or a team of agents. The journal follows the project's own ledger and notes. It keeps the dead ends, the faulty controls and the corrections. Results are marked as proved or numerical exactly as the notes mark them. A number marked "numerical" is evidence from floating-point searches, not a proof.
 
 ## Sunday 29 November 2026
 
@@ -163,6 +163,12 @@ The real-rank notes date this whole lane 8 December. They describe Parts 1 to 3 
 **Split and publication prep.** No tool could duplicate the document, and Claude stopped to explain the options. The author's reply: "We need the two papers, figure it out." The paper was split in two: one on ×₇ and one on the octonions, whose four figures needed redrawing. The author decided: arXiv first, publish verifiers and certificates, the author as sole author with AI use disclosed. A public bundle was assembled and all ten Python verifiers and both Sage runs were re-run from inside it and pass. Both papers were converted to LaTeX and compile.
 
 **Publication.** The pdfLaTeX build that arXiv runs failed at first. A table setting that Tectonic had tolerated stopped both papers, and the archives repacked when the author's name was added held two copies of the main file, the one arXiv would use still reading "AUTHOR NAME". Both were fixed. Asked whether to keep researching or submit, since "it does feel like the well is dry for us" but a lot seemed to be left on the table, Claude advised submitting now and making one bounded attempt at the 4-plane lemma afterwards. The author: "lets just submit." arXiv then refused math.AG and cs.CC alike: the account had no endorsement. The two papers went to Zenodo instead, each record linked to the other: doi:10.5281/zenodo.24992040 (the cross product) and doi:10.5281/zenodo.24992214 (the octonions), dated 9 December in UTC. The arXiv submission waits for an endorser.
+
+## Tuesday night, 8 to 9 December 2026
+
+**A check on the Koszul flattening.** A claim about how the result relates to Lovitz's recent paper on the linear flattening barrier was tested instead of trusted. Recomputed from scratch modulo two primes, the central Koszul flattening of ×₇ is a full-rank 245 × 245 matrix, and a rank-one tensor gives it rank 20, so the bound is 245/20 = 12.25. That is exactly Lovitz's upper bound 2n − 2 + 2/(n + 1), at n = 7, on what any linear flattening can achieve. So ×₇ is extremal for the method, and its border rank 14 sits one above the 13 that no linear flattening can pass. The paper's sentence "no Koszul flattening of a 7 × 7 × 7 tensor gives more" is true but narrower than Lovitz's theorem, which covers all linear flattenings. The border-rank-14 certificates were re-run from the public files and pass.
+
+**Waiting.** Asked whether to announce the papers anywhere else, Claude advised waiting until they are on arXiv, where the field reads. The author: "ok we'll wait for arxiv."
 
 ## Where it ended
 
