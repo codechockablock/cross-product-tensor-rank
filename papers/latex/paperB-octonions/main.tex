@@ -1,0 +1,548 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,longtable,booktabs,array,calc}
+\usepackage{newunicodechar}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{³}{\textsuperscript{3}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{ö}{\"o}
+\newunicodechar{ā}{\ensuremath{\bar{a}}}
+\newunicodechar{ł}{\l{}}
+\newunicodechar{ń}{\'n}
+\newunicodechar{Λ}{\ensuremath{\Lambda}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{ᵀ}{\textsuperscript{T}}
+\newunicodechar{ᵢ}{\textsubscript{i}}
+\newunicodechar{′}{\ensuremath{{}'}}
+\newunicodechar{″}{\ensuremath{{}''}}
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁸}{\textsuperscript{8}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+\newunicodechar{⁻}{\textsuperscript{$-$}}
+\newunicodechar{ⁿ}{\textsuperscript{n}}
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}
+\newunicodechar{₃}{\textsubscript{3}}
+\newunicodechar{₄}{\textsubscript{4}}
+\newunicodechar{₇}{\textsubscript{7}}
+\newunicodechar{₈}{\textsubscript{8}}
+\newunicodechar{₊}{\textsubscript{+}}
+\newunicodechar{₋}{\textsubscript{-}}
+\newunicodechar{ₙ}{\textsubscript{n}}
+\newunicodechar{ₚ}{\textsubscript{p}}
+\newunicodechar{ℂ}{\ensuremath{\mathbb{C}}}
+\newunicodechar{ℍ}{\ensuremath{\mathbb{H}}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{ℚ}{\ensuremath{\mathbb{Q}}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{↦}{\ensuremath{\mapsto}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{⊗}{\ensuremath{\otimes}}
+\newunicodechar{⊥}{\ensuremath{\perp}}
+\newunicodechar{⋯}{\ensuremath{\cdots}}
+\newunicodechar{⌈}{\ensuremath{\lceil}}
+\newunicodechar{⌉}{\ensuremath{\rceil}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{𝔩}{\ensuremath{\mathfrak{l}}}
+\newunicodechar{𝔰}{\ensuremath{\mathfrak{s}}}
+\newunicodechar{𝔽}{\ensuremath{\mathbb{F}}}
+\newunicodechar{𝕆}{\ensuremath{\mathbb{O}}}
+\newunicodechar{𝕊}{\ensuremath{\mathbb{S}}}
+
+\title{The octonion threshold and the complex border rank of octonion multiplication}
+\author{Joseph Hopkins\thanks{Companion paper: \emph{The tensor rank of the seven-dimensional cross product}.}\\[0.4ex] {\small Written with Claude (Anthropic; Opus 5.5 and Fable 5.2); see \emph{Use of AI}.}}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The real tensor rank of octonion multiplication satisfies 18 ≤ R(𝕆) ≤ 24 (Jain; Marszałek), and any lower bound above 18 would show that the octonions break the pattern of ℂ and ℍ. We prove \textbf{16 ≤ border\textsubscript{ℂ}(𝕆) ≤ 18}, the lower bound by exact weak border apolarity and the upper bound by a certified degeneration. So complex border rank cannot give R(𝕆) ≥ 19.
+
+We reduce R(𝕆) ≥ 19 to the ranks of restrictions of the multiplication to Clifford modules. The smallest case is a 3 × 8 × 8 tensor made of two quaternion tensors that share a factor. Its rank is 13 or 14 with proof, and numerically 13, so that level gives only 18. We also prove that three copies of the quaternion tensor sharing a factor have rank at most 20, not 21, so rank is not additive across shared-factor copies.
+
+This is a companion to "The tensor rank of the seven-dimensional cross product", which sets up the methods and treats ×₇.
+\end{abstract}
+
+\section{Introduction and results}
+
+\textbf{The question.} For the composition algebras ℂ and ℍ the real rank of multiplication equals Jain\textquotesingle s lower bound (5/2)n − 2 (Jain 2026): 3 and 8. For 𝕆 that bound is 18, and the best upper bound is 24 (Marszałek 2026; we checked the certificate independently, as reported in the companion paper). Is R(𝕆) ≥ 19?
+
+\textbf{Two routes, both stopping at 18.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Complex border rank.} Since border\textsubscript{ℂ} ≤ R\textsubscript{ℂ} ≤ R, a bound border\textsubscript{ℂ}(𝕆) ≥ 19 would settle the question without the real field. Theorems 2 and 3 show 16 ≤ border\textsubscript{ℂ}(𝕆) ≤ 18, so this route cannot work.
+\item
+  \emph{Restrictions.} Restricting the first factor to a k-dimensional subspace gives a Clifford-module tensor C\textsubscript{k−1}, and R(𝕆) ≥ (8 − k) + R(C\textsubscript{k−1}) (Section 3). At k = 3 the tensor is C₂ = τ ⊕\textsubscript{A} τ, two copies of a 3 × 4 × 4 quaternion tensor τ sharing the first factor. Additivity, R(C₂) = 14, would give R(𝕆) ≥ 19. It fails numerically: C₂ has real 13-term decompositions.
+\end{itemize}
+
+A third route is through the cross product: R(𝕆) ≥ R(×₇) + 2 (companion paper, Section 7), so R(×₇) ≥ 17 would give R(𝕆) ≥ 19. The proved bound there is R(×₇) ≥ 15.
+
+\textbf{Results.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Lemma (Clifford restrictions)} (Section 3). The restriction of octonion multiplication to S × 𝕆, dim S = k, is the tensor of a Cl\textsubscript{k−1}-module on ℝ⁸, the same for every S when k ≠ 4.
+\item
+  \textbf{Theorem 1} (Section 3, computer-assisted). q copies of τ sharing the first factor have rank at most 7q − ⌊q/3⌋; three copies have rank at most 20 \textless{} 21.
+\item
+  \textbf{Theorem 2} (Section 4, computer-assisted, exact). border\textsubscript{ℂ}(𝕆) ≥ 16.
+\item
+  \textbf{Theorem 3} (Section 4, computer-assisted). border\textsubscript{ℂ}(𝕆) ≤ 18.
+\end{enumerate}
+
+\textbf{What is numerical.} Every rank in the tables of Section 3 except those marked as proved. In particular R(C₂) = 13 rests on numerical decompositions that are not certified (the proved range is 13 to 14), and the ranks at k = 4 and k = 5 and for three and four copies of τ come from an older search that missed the 13-term decompositions and have not been rechecked. The searches below 18 in Section 4 are evidence only.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Quantity & Proved & Source \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+R(𝕆) & 18 to 24 & Jain 2026; Marszałek 2026 \\
+border\textsubscript{ℂ}(𝕆) & 16 to 18 & Theorems 2 and 3 \\
+R(τ) & 7 & Section 3; Jain 2026 \\
+R(τ ⊕\textsubscript{A} τ) & 13 to 14 (numerically 13) & Section 3 \\
+R of three copies of τ & at most 20 & Theorem 1 \\
+\end{longtable}
+}
+
+\section{The method in brief}
+
+Rank, border rank, the substitution lemma and Ja\textquotesingle Ja\textquotesingle\textquotesingle s formula for the rank of a pencil are used as in Section 2 of the companion paper. Section 4 uses weak border apolarity, set up in Section 5 there; we repeat the statement.
+
+\textbf{The method} (weak border apolarity; Buczyńska--Buczyński, Conner--Harper--Landsberg). Let S = Sym A* ⊗ Sym B* ⊗ Sym C*, graded by multidegree (i, j, k), and let T\textsuperscript{⊥} ⊆ S be the forms that annihilate T. If border\textsubscript{ℂ}(T) ≤ r, there is an ideal I ⊆ T\textsuperscript{⊥} whose component I\textsubscript{ijk} has codimension min(r, dim S\textsubscript{ijk}) in each multidegree, and which is fixed by a Borel subgroup of the stabilizer of T. (I is a limit of the ideals of r points whose spans approach T; the set of such limits is closed and stable under the stabilizer, so it contains a Borel-fixed point.) Because I is an ideal, multiplication by linear forms stays inside it, which gives two tests on the bilinear components:
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{(210) and (120).} For a pair of factors, U = I₁₁₀\textsuperscript{⊥} ⊆ A ⊗ B has dimension r and contains T(C*). Since A*·I₁₁₀ ⊆ I₂₁₀, which has codimension r, its annihilator (A ⊗ U) ∩ (S²A ⊗ B) has dimension at least r. The same holds with the two factors swapped.
+\item
+  \emph{(111).} For a triple of bilinear components, I₁₁₀·C* + I₁₀₁·B* + I₀₁₁·A* ⊆ I₁₁₁, so it has codimension at least r in A* ⊗ B* ⊗ C*.
+\item
+  \emph{Use.} If no Borel-fixed choice of U passes the tests, then border\textsubscript{ℂ}(T) \textgreater{} r. Borel subgroups are conjugate, so any one may be used; we fix one by a generic functional on the weights. The candidates for U form finitely many \emph{pieces}: locally closed sets cut out by polynomial equations and inequations in at most two parameters (Schubert cells split by case distinctions). A piece without parameters is \emph{isolated}; one with parameters is a \emph{family}.
+\end{itemize}
+
+The tests in degree 3 come from one more linear form. The square, closure and tangent-space tests in degree 4 are used at r = 16 (Section 4, Beyond 16).
+
+\section{The octonion threshold, reduced}
+
+R(𝕆) ≥ 19 would follow from one statement about a 3 × 8 × 8 tensor: rank additivity for two copies of a quaternion tensor that share a factor. The reduction is proved. The statement itself fails numerically: the tensor has real 13-term decompositions (see the evidence below), so the reduction gives only R(𝕆) ≥ 18. The ranks in this section are numerical: Levenberg--Marquardt, then a pure Gauss--Newton polish to tell exact fits from border approaches.
+
+\textbf{Lemma (Clifford restrictions).} Let S ⊆ 𝕆 have dimension k and orthonormal basis s₀, \ldots, s\textsubscript{k−1}, and set M\textsubscript{i} = L\textsubscript{s₀}ᵀ L\textsubscript{s\textsubscript{i}}. Then M₁, \ldots, M\textsubscript{k−1} are skew, square to −I and anticommute. So the restriction T\textsubscript{S} of octonion multiplication to S × 𝕆 is equivalent to the tensor C\textsubscript{k−1} of a module over the Clifford algebra Cl\textsubscript{k−1} on ℝ⁸.
+
+\textbf{Proof.} The identity \textbar ax\textbar{} = \textbar a\textbar\textbar x\textbar{} polarizes to L\textsubscript{a}ᵀL\textsubscript{b} + L\textsubscript{b}ᵀL\textsubscript{a} = 2⟨a, b⟩I. With a = s₀ and b = s\textsubscript{i}, this makes M\textsubscript{i} skew. Since L\textsubscript{s₀} is orthogonal, M\textsubscript{i}ᵀM\textsubscript{j} + M\textsubscript{j}ᵀM\textsubscript{i} = L\textsubscript{s\textsubscript{i}}ᵀL\textsubscript{s\textsubscript{j}} + L\textsubscript{s\textsubscript{j}}ᵀL\textsubscript{s\textsubscript{i}} = 2δ\textsubscript{ij}I, and skewness turns this into M\textsubscript{i}M\textsubscript{j} + M\textsubscript{j}M\textsubscript{i} = −2δ\textsubscript{ij}I. Multiplying the output by L\textsubscript{s₀}ᵀ is a change of basis, so rank is unchanged. ∎ (A numerical check on random S of every dimension gives errors below 2·10⁻¹⁵.)
+
+For k = 2, 3, 5, 6 and 7, the Clifford algebra has only one module structure on ℝ⁸ up to isomorphism. So every k-dimensional restriction is equivalent to the same C\textsubscript{k−1}, and the substitution lemma gives
+
+\[R(\mathbb{O}) \ge (8-k) + R(C_{k-1}).\]
+
+For k = 4, Cl₃ = ℍ ⊕ ℍ has three module types on ℝ⁸, and the bound takes the smallest of their ranks.
+
+\textbf{The rank pattern.} S = ℝ1 + span(e₁, \ldots, e\textsubscript{k−1}) for orthonormal imaginary e\textsubscript{i}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+k
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cl\textsubscript{k−1}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ℝ⁸ as a module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cheap bound for T\textsubscript{S}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rank of T\textsubscript{S}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bound on R(𝕆) it would give
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & ℂ & ℂ⁴ & 12 & 12 & 18 \\
+3 & ℍ & ℍ² & 13 & 13 & 18 \\
+4 & ℍ ⊕ ℍ & ℍ₋ ⊕ ℍ₊ (S = ℍ) & 14 & 15 & 19 \\
+5 & M₂(ℍ) & irreducible, commutant ℍ & 15 & 16 & 19 \\
+6 & M₄(ℂ) & irreducible, commutant ℂ & 16 & \textbf{20} & 22 \\
+7 & M₈(ℝ) & irreducible, commutant ℝ & 17 & 23 (not polished) & 24 \\
+8 & M₈(ℝ) ⊕ M₈(ℝ) & irreducible, commutant ℝ & 18 & 18 to 24 & 18 to 24 \\
+\end{longtable}
+}
+
+The excess over the cheap bound is 0, 0, 1, 1 for k = 2 to 5. It jumps to 4 at k = 6, exactly where the commutant of the Clifford module drops from ℍ to ℂ. That is Bott-periodic structure, and it locates the octonions\textquotesingle{} extra cost. The level k = 3 gives only 18, which is Jain\textquotesingle s bound. The levels k = 4 and k = 5 would still give R(𝕆) ≥ 19, but their ranks come from the same kind of search that missed the 13-term decompositions at k = 3, and they have not been rechecked.
+
+\textbf{The smallest case.} Take S = span\{1, i, j\} and split 𝕆 = ℍ ⊕ ℍℓ. Left multiplication by S preserves both halves; on ℍℓ it acts as right multiplication, since a(qℓ) = (qa)ℓ. So C₂ = τ ⊕\textsubscript{A} τ′: two 3 × 4 × 4 quaternion tensors sharing the first factor. Here τ is the tensor of the map S × ℍ → ℍ, (a, q) ↦ aq, and τ′ that of (a, q) ↦ qa. Throughout, ⊕\textsubscript{A} is the sum with the first factors identified, and a plain ⊕ is the full direct sum. The two tensors are isomorphic by maps that fix the first factor: for a ∈ S, \ensuremath{\bar{q}}ā = conj(aq) and kak⁻¹ = ā, so q ↦ qa is q ↦ aq conjugated by q ↦ k⁻¹\ensuremath{\bar{q}}. Hence C₂ is also τ ⊕\textsubscript{A} τ, two identical copies of τ.
+
+R(τ) = 7 is proved. Jain (2026) states the same value. Substitution with Ja\textquotesingle Ja\textquotesingle\textquotesingle s pencil bound gives at least 1 + 6. An 8-term algorithm for ℍ, restricted to the kernel of one term\textquotesingle s first factor, gives at most 7, because a ↦ pa\ensuremath{\bar{q}} makes all 3-planes of ℍ equivalent.
+
+\textbf{Former conjecture (shared-factor additivity).} R(τ ⊕\textsubscript{A} τ′) = 14. With the lemma at k = 3, it would give \textbf{R(𝕆) ≥ 19}, so the octonions would break the ℂ, ℍ trend. It is false numerically: the rank is 13.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Evidence against (numerical, 8 Dec 2026).} The proved bounds are 13 ≤ R(τ ⊕\textsubscript{A} τ′) ≤ 14: substitution with the pencil bound gives 13, and R(τ) = 7 gives 14. The complex rank is 12 = 6 + 6. An earlier version of this work reported real rank 14, because a direct search at r = 13 only approaches a fit as the factors grow. Real 13-term decompositions exist all the same. A search for 13-term decompositions with eleven real terms and one complex-conjugate pair succeeds at once (23 of 24 starts). In many of them the span of the 13 matrices aᵢ ⊗ cᵢ (or aᵢ ⊗ bᵢ) contains two further real rank-one matrices, which replace the pair; the third factors then follow by linear algebra. On C₂ exactly as defined above this gave 24 real 13-term decompositions with largest entry error below 10⁻⁹ (best 2 · 10⁻¹³) and term norms between about 10 and 10³ in the best cases (realrank/rr\_paper\_c2.py). So the rank is 13 numerically and additivity fails. This is not certified: at every one of these decompositions the Jacobian of the decomposition map has rank 190 of 192, so an interval Newton test does not apply as it stands, and no exact decomposition is known. Perturbing C₂ by 1\% also gives rank 13.
+\item
+  \textbf{Two copies are special.} Three copies of τ sharing the first factor have rank at most 20, not 21, and this is now proved (Theorem 1 below). For Cl₃-modules, two isomorphic summands (ℍ₋ ⊕ ℍ₋) have rank 16, while the octonion pair ℍ₋ ⊕ ℍ₊ has 15. One control construction for this comparison was faulty, so it rests on those two values.
+\item
+  \textbf{It implies a full direct-sum case.} τ ⊕\textsubscript{A} τ′ is the image of the full direct sum τ ⊕ τ′ under the map that identifies the two first factors. So R(τ ⊕\textsubscript{A} τ′) ≤ R(τ ⊕ τ′), and the conjecture implies additivity for τ ⊕ τ′ over ℝ. Li\textquotesingle s 2026 preprint, which is not refereed and on which nothing here depends, claims that full-sum case: additivity holds whenever one summand\textquotesingle s rank exceeds its largest flattening rank by at most 4, and τ has 7 − 4 = 3. Its argument needs all three factors split, so it does not reach C₂.
+\item
+  \textbf{No known theorem covers it.} Buczyński--Postinghel--Rupniewski prove additivity for full direct sums when one summand is small: over ℝ, rank at most 6, or its last two dimensions at most 3, or rank at most its first dimension plus 2. τ has rank 7 and format 3 × 4 × 4, just outside every case. Their Example 4.20, two rank-7 summands of format 4 × 4 × 3 over ℂ, was left open there; Rupniewski (2024) has since settled it over ℂ.
+\item
+  \textbf{The shared factor makes it harder.} With a shared factor, the dim W″ term in their Lemma 3.5 disappears, since no element of the slice space lies in one block. Additivity fails in general (Shitov), so a proof must use τ itself: every nonzero slice is invertible, and every hyperplane restriction is a pencil of rank 6.
+\end{itemize}
+
+\textbf{Theorem 1} (computer-assisted). For q copies of τ sharing the first factor, R(τ ⊕\textsubscript{A} ⋯ ⊕\textsubscript{A} τ) ≤ 7q − ⌊q/3⌋. In particular three copies have rank ≤ 20 \textless{} 21, so shared-factor additivity fails for τ.
+
+\textbf{Proof.} Group the copies into triples and at most two single copies; ranks of shared-factor sums add at most. Three copies have rank ≤ 20 by a Newton--Kantorovich certificate in exact integer arithmetic: 432 equations, 108 coordinates fixed at dyadic rationals, and h = 7.7·10⁻⁹ ≤ 1/2, so a real root lies within 3·10⁻¹³ of the certificate point. A second certificate gives R(τ) ≤ 7 (h = 4.8·10⁻¹²). An independent verifier in pure integer arithmetic, which rebuilds τ from Hamilton\textquotesingle s rules, confirms both. ∎
+
+\textbf{Remark.} Failure of additivity for sums that share a factor is not new. Multiplication of m × 2 by 2 × 2 matrices has rank at most ⌈7m/2⌉ (Alekseev--Smirnov), while 3 × 2 by 2 × 2 has rank 11 (Alekseyev 1985). So 6 × 2 by 2 × 2, which is two copies of the latter sharing a factor, has rank at most 21 \textless{} 22. Theorem 1 is a new instance of this pattern, over ℝ.
+
+\textbf{Former conjecture (q copies).} Equality in Theorem 1, R(τ ⊕\textsubscript{A} ⋯ ⊕\textsubscript{A} τ) = 7q − ⌊q/3⌋, was conjectured in an earlier version, with numerical ranks 7, 14, 20 and 27 for q = 1 to 4. It fails numerically already at q = 2, where the rank is 13 (evidence above); four copies then have rank at most 26. The values 20 and 27 were found by the same kind of search that missed 13 and are upper bounds only. Proved: the rank is 7 for q = 1 and 13 or 14 for q = 2. The rank for general q is open.
+
+\textbf{Routes tried on the conjecture.} None proves the lower bound for q ≥ 2.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Alekseev--Smirnov\textquotesingle s template.} Their proof that 4 × 2 by 2 × 2 matrix multiplication has rank 14 over every field is the closest known case: two copies of 2 × 2 multiplication sharing a factor. Its second case transfers to C₂ through the GL(2, ℍ) symmetry and the rank-3 slices of τ. The remaining case occurs over ℂ with every constraint of the template satisfied, so it needs a genuinely real argument.
+\item
+  \emph{A real proof of Ja\textquotesingle Ja\textquotesingle\textquotesingle s bound.} If v, Dv and D²v all lie in E = Im Vᵀ, then D²v = J²v = −v, which contradicts ⟨D²v, v⟩ ≥ 0. Counting dimensions gives r ≥ 3n for a complex structure on ℝ²ⁿ. For C₂ it works one pencil at a time and gives nothing beyond substitution.
+\item
+  \emph{A signature count.} The form y ↦ ⟨Qy, y⟩, with Q the projection onto Im Vᵀ along ker U, has at most m negative directions. The Clifford identities produce 2(n − m) of them whenever a certain antisymmetric cross term has norm below 1, which would give exactly the conjectured formula. The cross-term condition fails for three copies, so this does not prove the conjecture.
+\end{itemize}
+
+The same normalization fails for ×₇. Its slices L\textsubscript{w} have rank 6, so they are not invertible and Clifford theory does not apply. This supports the view that 𝕆, with invertible slices and Spin(8) symmetry, is the better domain, and ×₇ its harder shadow.
+
+\subsection{Shared-factor copies of other tensors}
+
+Exact definite structure mostly forces additivity across shared-factor copies, while generic tensors save heavily. Among exact structures, τ is one of only two cases found that save. The lower bounds below are numerical (a few solver runs per rank plus a fixed-penalty test), except ℂ (Ja\textquotesingle Ja\textquotesingle) and two copies of 2 × 2 matrices (Alekseev--Smirnov).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tensor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Structure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 copy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2 copies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3 copies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pattern
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ℂ multiplication & 2 slices on ℝ² & 3 & 6 & 9 & additive \\
+τ & 3 slices on ℍ, definite & 7 & 13 & ≤ 20 (≤ 26 for four) & saves 1 already for two copies \\
+Split τ, span\{I, J, K′\} ⊂ M₂(ℝ) & 3 slices, indefinite & 6 & 12 & 18 & additive, no real excess \\
+Split τ, span\{I, K′, L′\} ⊂ M₂(ℝ) & 3 slices, hyperbolic & 6 & --- & 18 & additive, no real excess \\
+ℍ multiplication L & 4 slices on ℍ & 8 & 16 & 24 & additive \\
+L ⊕ R (left plus right ℍ; = 𝕆 restricted to ℍ) & the two distinct 4-slice modules & --- & 15 & 23 (with another L) & saves 1, once \\
+2 × 2 matrix multiplication & M₂(ℝ) & 7 & 14 & 21 & additive \\
+C₄ (𝕆 restricted to span\{1, i, j, k, ℓ\}) & 5 slices on ℝ⁸ & 16 & 32 (no bounded fit at 31) & --- & additive \\
+τ perturbed by 15\% & generic & 7 & ≤ 12 & 19 & saves heavily \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Definiteness creates the real excess.} The split versions of τ have the same complexification as τ, but their real rank equals their complex rank, 6 per copy.
+\item
+  \textbf{Savings among exact structures are rare.} They appear only for two or more identical copies of τ and for the pair of distinct quaternion modules. Identical copies of ℍ (through three) and of C₄ (two) are additive.
+\item
+  \textbf{The octonions contain the saving pair.} Restricting 𝕆 to ℍ gives exactly L ⊕ R. The piece the threshold needs, C₂ = τ ⊕\textsubscript{A} τ, is numerically not additive either (rank 13, not 14).
+\item
+  \textbf{Real excess over complex rank.} It is one per copy for ℂ and ℍ, but at most ⌈2q/3⌉ for q copies of τ, and numerically 1 for two copies. The signature count above predicts 7 per copy for ℍ, against a true cost of 8, so it is not the general law.
+\end{itemize}
+
+The C₄ entry is the least certain: its system has 1280 equations, and at rank 31 the solver approached only with growing factors on a limited budget.
+
+\section{Complex border rank of the octonions}
+
+\textbf{Theorem 2} (computer-assisted, exact). border\textsubscript{ℂ}(𝕆) ≥ 16, so R\textsubscript{ℂ}(𝕆) ≥ 16.
+
+Koszul--Young flattenings (Landsberg--Ottaviani 2015) give only 14. No linear flattening gives more than 15 for an 8 × 8 × 8 tensor (Lovitz 2026). Border apolarity gave the same bound, 16, for the structure tensor of 𝔰𝔩₃, another 8 × 8 × 8 tensor (Bari 2021). The real bound R(𝕆) ≥ 18 (Jain) is stronger, so Theorem 2 does not improve the real rank. Since border\textsubscript{ℂ} ≤ R\textsubscript{ℂ} ≤ R, a proof of border\textsubscript{ℂ}(𝕆) ≥ 19 would have given R(𝕆) ≥ 19 without a real-field argument; Theorem 3 below shows that border\textsubscript{ℂ}(𝕆) ≤ 18, so this route stops at 18.
+
+{[}image: Proved bounds on the complex border ranks of the cross product and the octonions{]}
+
+\begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figure1}\caption{Proved bounds on the complex border ranks of ×₇ and 𝕆, with the method behind each.}\end{figure}
+
+For both tensors the best lower bound comes from weak border apolarity, past the point where flattenings stop.
+
+\textbf{The tensor.} In this section T is the octonion tensor. Over ℂ, 𝕆 is the Spin(8) triality tensor, Clifford multiplication V ⊗ S₊ → S₋. We use an exact model over ℚ. With W = ℚ⁴, the space A = V = W ⊕ W* acts on the spinors Λ(W), by wedge for W and by contraction for W*, from B = S₊, the even part of Λ(W), to C = S₋, the odd part. Each of the 8 basis vectors of V is nonzero on 4 of the 8 basis spinors, so T has 32 nonzero coordinates, all ±1. The hyperbolic form on W ⊕ W* makes this the split real form; over ℂ it is equivalent to 𝕆 under GL × GL × GL, which is all that complex border rank sees. Its stabilizer Lie algebra has dimension 30 (so(8) and 2 scalings).
+
+\textbf{Proof.} All steps are exact linear algebra over ℚ, with the enumeration method of Theorem 3 of the companion paper.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Borel.} A 6-dimensional diagonal torus, 24 one-dimensional root spaces, and 12 positive root vectors chosen by a fixed generic functional on the weights. Each annihilates T. Borel subgroups are conjugate, so the counts below do not depend on this choice.
+\item
+  \emph{All Borel-stable pieces.} (A ⊗ B)/T(C*) has 56 dimensions: 32 weights of multiplicity 1 and 8 of multiplicity 3. We list every Borel-stable subspace of dimension r − 8 weight by weight, in decreasing order for the functional. Each weight component is chosen inside its allowed space: the vectors that the positive root vectors map into the components already chosen.
+\item
+  \emph{Families.} A parameter enters when a weight component is a proper subspace of a larger allowed space. The enumeration records every such choice. At r = 14 and 15 they occur only at weights of multiplicity 3, and only as a line span(v) in an allowed space of dimension 2 or 3, so v runs over a projective line or plane. Each family is decided exactly:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Write U = U\textsubscript{f} ⊕ span(v), where U\textsubscript{f} is the part that does not vary. The (210) value of U is that of U\textsubscript{f} plus 8 − rank L(v), where L(v) sends a ∈ A to the antisymmetrization of a ⊗ v, taken modulo the antisymmetrization of A ⊗ U\textsubscript{f}; it is an 8-row matrix linear in v. The same holds for (120).
+  \item
+    On a projective line, the members that pass are the roots of a Smith invariant factor of L over ℚ{[}t{]}, together with a check of the point at infinity. On a plane, they are the common zeros of minors, found by a Gröbner basis.
+  \item
+    When a further vector x of lower weight follows the line, Borel stability needs E x ∈ span(v) for the positive root vector E that maps the weight of x to that of v. So either E x = 0, or the line is forced to be span(E x). Both cases are enumerated.
+  \end{itemize}
+\item
+  \emph{r = 14 (a control: excluding r = 15 also excludes r = 14).} Each pair has 13 pieces: 10 isolated and 3 families over a projective line. None passes (210) and (120).
+\item
+  \emph{r = 15.} Each pair has 19 pieces: 14 isolated, 4 families over a projective line and one over a projective plane, so p² + 5p + 19 points over 𝔽ₚ. Exactly 3 pieces pass, all isolated; every family member fails. All 27 triples fail (111): their spans have dimension 499 (6 triples), 500 (5) or 501 (16), against at most 497 = 512 − 15. So border\textsubscript{ℂ}(𝕆) ≥ 16.
+\end{enumerate}
+
+{[}image: Weights of the quotient module for the octonions and the three passing pieces at r = 15{]}
+
+\begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figure2}\caption{Weights of (A ⊗ B)/T(C*) for 𝕆 and the three pieces that pass (210)/(120) at r = 15 (exact/ex\_lib.sage; review/logs/authors\_rerun/ex\_r15\_15.log).}\end{figure}
+
+Each passing piece consists of seven whole weight spaces of multiplicity 1 near the top of the order; the same picture holds for the other two pairs.
+
+\textbf{Checks.}
+
+\begin{itemize}
+\tightlist
+\item
+  Conner\textquotesingle s bapolar, the implementation behind the Conner--Harper--Landsberg bounds, finds the same counts at r = 14 and 15. Its candidates give the same (111) span distribution.
+\item
+  The family reduction agrees with direct computation on 27 random members.
+\item
+  51 random Borel-stable subspaces, generated from random weight vectors, produced no passing piece outside the list.
+\item
+  \emph{Caution.} bapolar\textquotesingle s own (111) verdicts depend on Python\textquotesingle s hash seed: some seeds reject triples that pass by exact rank. Its eliminations are therefore not used in the proof.
+\end{itemize}
+
+\textbf{Beyond 16.} At r = 16 the method no longer closes, so border\textsubscript{ℂ}(𝕆) ≥ 17 is open. Each pair has 21 isolated pieces, 11 of which pass (210)/(120), plus families whose generic members also pass. Of the 21, 13 are skeleton pieces, with every weight component full or zero, and 7 of them pass. The other 8 have a weight component that is neither full nor zero, but each is still the only Borel-stable subspace with its dimensions at every weight; 4 of them pass. At r = 16 the pieces were found by exhaustive enumeration over 𝔽ₚ for p = 7, 11, 13 and 101, not by the exact enumeration used for r ≤ 15, and each of the 21 is verified exactly over ℚ.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{(111) on the isolated pieces.} 115 of the 1,331 triples pass, exactly over ℚ: their spans are 491 (1 triple), 494 (3), 495 (39) or 496 (72), against at most 496 = 512 − 16. Of these, 39 are skeleton triples, with spans 495 (24) or 496 (15).
+\item
+  \emph{Degree-2 tests on all 115, exact.} We add the Borel-fixed components I₂₀₀ ⊆ S²A* of codimension 16, which form 28 families for each factor. Each family is tested with the intersection of the I₂₀₀ of its members. A smaller ideal can only raise the test values, so this bounds every member from above, and a family is removed only when the bound fails. The tests are (300), the analogue of (210) for A*·I₂₀₀ ⊆ I₃₀₀; (210) and (120) with I₂₀₀ included; and Mańdziuk\textquotesingle s square tests (Mańdziuk 2026, Corollaries 4.1 and 4.2). The square tests ask that the products of two elements of the ideal, I₁₁₀·I₁₀₁ + I₂₀₀·I₀₁₁ in multidegree (2,1,1) and I₁₁₀·I₁₁₀ + I₂₀₀·I₀₂₀ in (2,2,0), have codimension at least 22r = 352 and 15r = 240. Such a product vanishes to second order at each of the r points, which costs 1 + 7 + 7 + 7 = 22 conditions per point in multidegree (2,1,1) and 1 + 7 + 7 = 15 in (2,2,0). On 16 general points the tests give exactly 16, 352 and 240. This check shows the thresholds are attained by general points, with no defect, so a failed test is not an artifact of the count.
+\item
+  \emph{Result: none of the 115 is eliminated.} The (2,1,1) square test removes some families, down to a lowest bound of 332 against 352 (350 on the skeleton triples). But no triple loses all its combinations of one family per factor: each skeleton triple keeps at least 6,319 combinations that the bounds do not exclude, and each of the other 76 keeps between 81 and 4,231.
+\item
+  \emph{Members of the seven tightest triples.} These are the seven triples with the fewest surviving combinations: 81 for six of them, 135 for the seventh. Every member of every surviving family was tested, stratum by stratum of a linear arrangement, and (2,2,0) on all triples of one sampled member per stratum; every pass was re-verified with ranks over ℚ. None of the seven is eliminated: each has member triples that pass every test. For three of them, exactly one of the 8,748 to 9,477 sampled member triples passes, with (2,2,0) = 240, the least allowed, on all three pairs; the other four have 13, 14, 14 and 1,573 passing member triples. So these tests cannot prove border\textsubscript{ℂ}(𝕆) ≥ 17. The closure tests, which ask that the ideal generated by the bilinear components keep codimension at least r in multidegrees (2,2,0) and (3,1,0) for each pair and (2,1,1) for each triple, also pass on all 115.
+\item
+  \emph{Tangent-space test (Mańdziuk 2026, Proposition 3.3).} Let K = I + S²A* + S²B* + S²C*, the ideal together with every form of degree 2 in a single factor, so that S/K lives in the multidegrees with entries 0 and 1. Then dim Hom\textsubscript{S}(K, S/K)₀, the tangent space at K of the multigraded Hilbert scheme, must be at least 21r = 336, the dimension of the family of r points (7 + 7 + 7 per point). K depends only on the pair pieces and I₁₁₁, so the test applies when the (111) span is 496, which then equals I₁₁₁. On the 72 isolated triples where it applies, the dimension is 435--677, exactly over ℚ, so nothing fails; one of the three tightest triples above gives 441. The dimension is that of the kernel of a linear system: it gives exactly 21r on random points and agrees with Macaulay2 on ten 3 × 3 × 3 cases. Each value is certified over ℚ from both sides: a rank mod p from above and an explicit integer kernel basis from below. So this test does not exclude r = 16 either.
+\item
+  \emph{Not yet done.} Member-level checks of the other 108 isolated survivors, and every triple that uses a family of pair pieces. Neither can change the conclusion above.
+\item
+  A sampled numerical run of the (2,1,1) square test at r = 17 and 18 leaves wide slack: 418--432 against 22r = 374 at r = 17, and 463--512 against 396 at r = 18.
+\item
+  Unguided numerical searches had suggested border\textsubscript{ℂ}(𝕆) = 20: at rank 20 a flat valley drives the residual to 1.1 · 10⁻¹¹ as the factors grow, while rank 19 stalls near 2.5 · 10⁻³. Theorem 3 shows that the rank-19 stall is a local minimum.
+\end{itemize}
+
+{[}image: What each test leaves at r = 14, 15 and 16{]}
+
+\begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figure3}\caption{What each test leaves at r = 14, 15 and 16 for 𝕆 (Theorem 2 and Beyond 16).}\end{figure}
+
+At r = 15 the (111) test ends the search; at r = 16 every test leaves survivors.
+
+\textbf{Theorem 3} (computer-assisted). border\textsubscript{ℂ}(𝕆) ≤ 18, so 16 ≤ border\textsubscript{ℂ}(𝕆) ≤ 18.
+
+\textbf{Proof.} Let λ be a one-parameter subgroup of the torus that fixes T. Every coordinate of the 8 × 8 × 8 tensor space has an integer λ-weight, and T lies in weight 0. If a tensor X of rank ≤ r agrees with T on every coordinate of weight ≤ 0, then X − T has only positive weights. So λ(t)·X → T as t → 0, and border\textsubscript{ℂ}(T) ≤ r. Only the signs of the coordinate weights matter (see Below 18). Take the λ with weights ±40, ±18, ±12, ±2 on V; the certificate lists its weights on all three factors. There are 272 coordinates of weight ≤ 0: 240 of negative weight and the 32 where T is nonzero. A real X of rank ≤ 18 exists by a Newton--Kantorovich certificate in exact integer arithmetic: 272 equations, 160 of the 432 unknowns fixed at dyadic rationals, and h = 2.8·10⁻¹⁴ ≤ 1/2 for the Kantorovich quantity h of Section 4 of the companion paper, so a real root lies within 4.6·10⁻²⁰ of the certificate point. An independent verifier in pure integer arithmetic, which rebuilds T from wedge and contraction and checks that its 32 terms have weight 0, confirms it. ∎
+
+{[}image: Weights of the 512 coordinates under the one-parameter subgroup of Theorem 3{]}
+
+\begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figure4}\caption{λ-weights of the 512 coordinates for the λ of Theorem 3 (degen/certificates/triality\_border18\_certificate.json).}\end{figure}
+
+The 32 coordinates of weight 0 are exactly those where T is nonzero, so the certificate solves 272 equations in 272 free unknowns.
+
+The rank-18 tensor X is T + N with N ≠ 0, so this bounds the border rank and not the rank. It closes the complex route to R(𝕆) ≥ 19: border\textsubscript{ℂ}(𝕆) ≥ 19 is false, and the most that complex border rank can give is R(𝕆) ≥ 18, which is Jain\textquotesingle s bound. A first search had reached rank 19; its certificate is kept (Section 6).
+
+\textbf{Below 18.} Nothing was found at rank 17, which is not a proof. Only the signs of the weights matter, and up to the symmetries of T (the Weyl group and triality, W(F₄)) there are exactly 25 choices of λ. Everything below is numerical evidence.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{The solver.} The set of tensors that agree with T in weight ≤ 0 is invariant under the whole torus, not only under λ. So a plain least-squares search slides along torus orbits: the residual falls while the entries grow, and it never reaches zero. We remove this freedom with the torus moment-map equations and, for each term a ⊗ b ⊗ c, the balance equations \textbar a\textbar² = \textbar b\textbar² = \textbar c\textbar². A start then converges to an exact solution in about 20 iterations or stalls at a positive value.
+\item
+  \emph{Rank 19.} All 25 choices have solutions: 2,293 of 7,500 random starts (31\%).
+\item
+  \emph{Rank 18.} 15 of the 25 choices have solutions: 22 of 25,000 random starts (0.09\%). The certificate of Theorem 3 comes from one of them.
+\item
+  \emph{Rank 17.} No solution in 487,000 random starts over all 25 choices: at least 3,000 on each, and at least 13,000 on each of the 15 choices that have rank-18 solutions. Fifteen choices, 12 of them among those, received 20,000 starts or more.
+\item
+  \emph{Near-misses at rank 17.} Shrinking one term of an exact rank-18 solution ends at 17 terms that satisfy 271 of the 272 equations. They miss the last one, the coordinate of lowest weight, by 10⁻⁹ to 10⁻¹¹, and the miss stays in 400-bit arithmetic (73 runs from 9 solutions; not rerun independently). With that equation dropped, exact rank-17 solutions exist (4 in 6,000 starts). Each can be followed toward the missing equation, but the Jacobian degenerates on the way and the entries grow. A test of whether a torus element can absorb that growth fails on all four. So these families give no degeneration as far as tested, which is not a proof.
+\item
+  \emph{Calibration.} For ×₇ the same search found no solution at rank 14 in 792,000 starts over all 24 of its sign patterns, although border\textsubscript{ℂ}(×₇) = 14 (companion paper, Theorem 3 and Section 5). For 3 × 3 matrix multiplication, where 17 ≤ border rank ≤ 20 is known (Conner--Harper--Landsberg 2019; Smirnov 2013), it finds exact solutions at ranks 24, 23 and 22 (77\%, 29\% and 0.7\% of starts, over 35 sampled choices of λ) and none at rank 21, in 7,200 starts there and in 161,000 more over 161 choices next to symmetric directions. So this search can stop above the true border rank, and the failure at 17 is weak evidence.
+\item
+  \emph{Scope.} The search covers one kind of approximation: a fixed tensor of rank r pulled to T by a one-parameter subgroup. Border rank allows more, and the 14-term decomposition of ×₇ in the companion paper lies outside this class twice over. Its 14 terms are a border decomposition, with two orders of cancellation, of the tensor plus a tensor of positive weight. The one-parameter subgroup that then removes the positive part lies on a wall, outside the regular choices searched. So the failure at rank 17 says nothing about decompositions of that kind.
+\end{itemize}
+
+\section{Open problems}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{What is R(𝕆)?} The proved range is 18 to 24. Any lower bound above 18 would show the octonions break the ℂ, ℍ trend. Both routes of this paper stop at 18. The remaining route in sight is through the cross product: R(𝕆) ≥ R(×₇) + 2, so R(×₇) ≥ 17 would give 19.
+\item
+  \textbf{Is border\textsubscript{ℂ}(𝕆) equal to 16, 17 or 18?} At r = 16 every test we ran leaves survivors (Section 4, Beyond 16), and no degeneration was found at rank 17 (Below 18). Neither is a proof.
+\item
+  \textbf{Is R(τ ⊕\textsubscript{A} τ) = 13?} The 13-term decompositions of Section 3 are numerical. The Jacobian of the decomposition map has rank 190 of 192 at each of them, so an interval certificate needs either a symmetric reduction or an exact decomposition.
+\item
+  \textbf{The unverified ranks.} The ranks at k = 4 and k = 5 in the rank pattern, and of three and four copies of τ, come from a search that missed the 13-term decompositions at k = 3. Rechecking them with the method that found 13 would show whether any level of the restriction route still gives 19.
+\item
+  \textbf{One mechanism or two?} Three copies of τ save one term (Theorem 1), and Marszałek\textquotesingle s 24-term decomposition of 𝕆 has a 3-fold symmetry whose fixed space is ℍ. Whether the second saving is the first one in disguise is not checked; splitting the 24 terms along 𝕆 = ℍ ⊕ ℍ\textsuperscript{⊥} would test it.
+\item
+  \textbf{The Cayley--Dickson tower.} Do the sedenions (dimension 16), which lose division, add a further jump? The doubling formula splits sedenion multiplication into four octonion blocks, so R(𝕊) ≤ 4 · R(𝕆) ≤ 96, below the published counts of 120 and 122 multiplications (Cariow--Cariowa 2012, 2013). Numerically the tensor fits at rank 90, the generic rank of a 16 × 16 × 16 tensor, and not at ranks 86 to 89, where random tensors of the same size also fail (8 starts per rank). So no rank below the generic one was found. Lemley (2026) bounds the tensor rank of multiplication along the whole tower by (36n − 69)·2ⁿ⁻³ + 10 for N = 2ⁿ ≥ 16, a uniform bound of order N log N. It gives 160 for the sedenions, above 96, but beats repeated doubling (24·4ⁿ⁻³) from N = 64 on. Its octonion base case writes ×₇ over ℂ as a sum of four 3-dimensional cross products and evaluates it with 72 real multiplications. The 18 terms of Theorem 2 of the companion paper, at three real multiplications per complex product, need only 54, which lowers the bound to (36n − 78)·2ⁿ⁻³ + 10, 142 for the sedenions.
+\end{enumerate}
+
+\section{Reproducibility}
+
+The certificates and the stand-alone verifiers that prove the theorems are published as ancillary files with this paper (folder paperB-octonions; its README lists one command per statement). The search scripts and logs named below are not in the ancillary files; they are available from the author on request.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{loop\_\allowbreak{}r1.py} to \texttt{loop\_\allowbreak{}r21.py}, \texttt{lineC\_\allowbreak{}check.py} & the Clifford ranks, additivity tests and closed routes (Section 3); a round-by-round log is kept in a separate ledger \\
+\texttt{realrank/\allowbreak{}rr\_\allowbreak{}paper\_\allowbreak{}c2.py}, \texttt{realrank/\allowbreak{}rr\_\allowbreak{}swap.py} & the real 13-term decompositions of C₂ (Section 3; log \texttt{realrank/\allowbreak{}logs/\allowbreak{}quat/\allowbreak{}paper\_\allowbreak{}c2.log}) \\
+\texttt{certify\_\allowbreak{}tauq.py}, \texttt{verify\_\allowbreak{}tauq.py}, \texttt{certificate\_\allowbreak{}tau3\_\allowbreak{}r20.json}, \texttt{certificate\_\allowbreak{}tau1\_\allowbreak{}r7.json} & Theorem 1: certificates for three copies at rank 20 and for τ at rank 7, and the independent integer verifier (\texttt{python3\ verify\_\allowbreak{}tauq.py\ certificate\_\allowbreak{}tau3\_\allowbreak{}r20.json}, about 3 s) \\
+\texttt{exact/\allowbreak{}ex\_\allowbreak{}setup.sage}, \texttt{ex\_\allowbreak{}lib.sage}, \texttt{ex\_\allowbreak{}fam.sage}, \texttt{ex\_\allowbreak{}famsolve.sage}, \texttt{ex\_\allowbreak{}r15.sage}, \texttt{ex\_\allowbreak{}check15.sage} & Theorem 2: the exact Borel, every Borel-stable pair piece, the family analysis and the (111) test (SageMath 10.10 from conda-forge, run through \texttt{bap/\allowbreak{}run\_\allowbreak{}sage.sh}; about 4 min) \\
+\texttt{bap/\allowbreak{}clifford\_\allowbreak{}tensor.py}, \texttt{bap/\allowbreak{}check111.py}, \texttt{bap/\allowbreak{}par\_\allowbreak{}*.sage} & the exact triality tensor, the bapolar cross-check runs, and the independent (111) check of bapolar\textquotesingle s candidates (Section 4) \\
+\texttt{ba\_\allowbreak{}deg2.py}, \texttt{ba\_\allowbreak{}u200.py}, \texttt{ba\_\allowbreak{}sq.py}, \texttt{ba\_\allowbreak{}generic.py} & the sampled numerical test with degree-2 pieces and the square tests at r = 17 and 18 (Section 4, Beyond 16) \\
+\texttt{exact/\allowbreak{}ex\_\allowbreak{}r16\_\allowbreak{}disc.sage}, \texttt{ex\_\allowbreak{}deg2lib.sage}, \texttt{ex\_\allowbreak{}fast.sage}, \texttt{ex\_\allowbreak{}r16\_\allowbreak{}deg2.sage} & r = 16: exact (111) on the skeleton triples and the exact degree-2 tests on the 39 skeleton survivors (Section 4, Beyond 16; log \texttt{exact/\allowbreak{}r16\_\allowbreak{}deg2.log}, about 15 min) \\
+\texttt{review/\allowbreak{}scripts/\allowbreak{}rv\_\allowbreak{}r16iso.sage}, \texttt{rv\_\allowbreak{}r16lift.sage}, \texttt{rv\_\allowbreak{}r16\_\allowbreak{}deg2.sage}, \texttt{rv\_\allowbreak{}r16\_\allowbreak{}member.sage}, \texttt{rv\_\allowbreak{}tangent.sage}, \texttt{rv\_\allowbreak{}tangent\_\allowbreak{}exact.sage} & r = 16: all 21 isolated pieces per pair by exhaustive enumeration over 𝔽ₚ, exact (210)/(120), and exact (111) on the 1,331 triples of passing isolated pieces (log \texttt{review/\allowbreak{}logs/\allowbreak{}reviewer/\allowbreak{}rv\_\allowbreak{}r16lift\_\allowbreak{}p101.log}); degree-2 tests on all 115 isolated survivors (\texttt{rv\_\allowbreak{}r16\_\allowbreak{}deg2\_\allowbreak{}summary.log}); member-level analysis of the seven tightest triples (\texttt{rv\_\allowbreak{}r16\_\allowbreak{}member\_\allowbreak{}*.log}); tangent-space test on the 72 isolated triples with (111) span 496 (\texttt{rv\_\allowbreak{}tangent\_\allowbreak{}all.log}, and exactly over ℚ in \texttt{rv\_\allowbreak{}tangent\_\allowbreak{}exact\_\allowbreak{}all.log}) \\
+\texttt{review/\allowbreak{}data/\allowbreak{}border18\_\allowbreak{}certificate.json} (1.8 MB), \texttt{review/\allowbreak{}scripts/\allowbreak{}rv\_\allowbreak{}border\_\allowbreak{}certify\_\allowbreak{}chamber.py}, \texttt{rv\_\allowbreak{}border\_\allowbreak{}verify.py}, \texttt{gauge.py}, \texttt{jet\_\allowbreak{}solver.py}, \texttt{rv\_\allowbreak{}check\_\allowbreak{}solution.py}, \texttt{rv\_\allowbreak{}gauge\_\allowbreak{}scan.sh}, \texttt{rv\_\allowbreak{}masks.sage}; \texttt{review/\allowbreak{}data/\allowbreak{}guided18/\allowbreak{}}; \texttt{review/\allowbreak{}data/\allowbreak{}border19\_\allowbreak{}certificate.json} & Theorem 3: the certificate for border\textsubscript{ℂ}(𝕆) ≤ 18, the script that builds it from a numerical solution, and the independent integer verifier (\texttt{python3\ review/\allowbreak{}scripts/\allowbreak{}rv\_\allowbreak{}border\_\allowbreak{}verify.py\ review/\allowbreak{}data/\allowbreak{}border18\_\allowbreak{}certificate.json}, about 1 s); the gauge-fixed solver, the 25 one-parameter subgroups and the searches at ranks 17, 18 and 19 (Section 4, Below 18; tables \texttt{review/\allowbreak{}logs/\allowbreak{}reviewer/\allowbreak{}rv\_\allowbreak{}gauge\_\allowbreak{}scan\_\allowbreak{}r19.tsv}, \texttt{rv\_\allowbreak{}gauge\_\allowbreak{}scan\_\allowbreak{}r18.tsv}, \texttt{rv\_\allowbreak{}gauge\_\allowbreak{}scan\_\allowbreak{}r17.tsv}); the 16 saved rank-18 solutions; the first certificate, for ≤ 19, which the same verifier accepts \\
+\texttt{degen/\allowbreak{}certificates/\allowbreak{}triality\_\allowbreak{}border18\_\allowbreak{}certificate.json}, \texttt{review/\allowbreak{}scripts/\allowbreak{}rv\_\allowbreak{}border\_\allowbreak{}verify2.py} & a second, separately written verifier for the certificates of Theorem 3, and the same bound re-certified with the degeneration toolkit \\
+\texttt{review/\allowbreak{}marszalek-r24-check/\allowbreak{}step\_\allowbreak{}a.py}, \texttt{step\_\allowbreak{}b.py}, \texttt{check.log} & the independent check of Marszałek\textquotesingle s R(𝕆) ≤ 24 \\
+\end{longtable}
+}
+
+\section*{Use of AI}
+\addcontentsline{toc}{section}{Use of AI}
+
+This paper was produced by the author working with Claude (Anthropic; the models Claude Opus 5.5 and Claude Fable 5.2), an AI system. Claude wrote the code, ran the searches, found the decompositions, and drafted the proofs and the text; the author directed the work and is responsible for its content. Every statement labelled as a theorem rests either on a proof written out in the text or on an exact certificate that a short stand-alone program in the ancillary files checks. Statements labelled as numerical are evidence, not theorems.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+Bibliographic details are carried over from the full paper, where they were checked on 6 Dec 2026 against Crossref, arXiv and the publishers\textquotesingle{} pages. Buczyński--Postinghel--Rupniewski and Alekseev--Smirnov were read for content, and Rupniewski and Li in part. The statements attributed to Lovitz rest on its abstract only.
+
+\begin{itemize}
+\tightlist
+\item
+  Companion paper: The tensor rank of the seven-dimensional cross product, preprint (Dec 2026).
+\item
+  H. Jain, \href{https://arxiv.org/abs/2608.16649}{Bounds on the real tensor rank of octonion multiplication}, arXiv:2608.16649 (Aug 2026).
+\item
+  A. Marszałek, Octonion multiplication has real tensor rank at most 24, machina-mundi catalogue, \href{https://github.com/hipotures/machina-mundi}{github.com/hipotures/machina-mundi} (2 Dec 2026, release v1.7.0, doi:10.5281/zenodo.24750948; certificate checked independently on 8 Dec 2026).
+\item
+  J. Ja\textquotesingle Ja\textquotesingle, Optimal evaluation of pairs of bilinear forms, SIAM J. Comput. 8 (1979) 443--462.
+\item
+  J. M. Landsberg, G. Ottaviani, \href{https://doi.org/10.4086/toc.2015.v011a011}{New lower bounds for the border rank of matrix multiplication}, Theory of Computing 11 (2015) 285--298 (Koszul flattenings).
+\item
+  J. Buczyński, E. Postinghel, F. Rupniewski, \href{https://arxiv.org/abs/1902.06582}{On Strassen\textquotesingle s rank additivity for small three-way tensors}, arXiv:1902.06582; SIAM J. Matrix Anal. Appl. 41 (2020) 106--133.
+\item
+  Y. Shitov, Counterexamples to Strassen\textquotesingle s direct sum conjecture, Acta Math. 222 (2019) 363--379 (arXiv:1712.08660).
+\item
+  V. B. Alekseev, A. V. Smirnov, \href{https://mathnet.ru/eng/spm47}{On the exact and approximate bilinear complexities of multiplication of 4 × 2 and 2 × 2 matrices}, Sovrem. Probl. Mat. 17 (2013) 135--152; Proc. Steklov Inst. Math. 282 suppl. 1 (2013) S123--S139.
+\item
+  A. V. Smirnov, The bilinear complexity and practical algorithms for matrix multiplication, Zh. Vychisl. Mat. Mat. Fiz. 53 (2013) 1970--1984; Comput. Math. Math. Phys. 53 (2013) 1781--1795.
+\item
+  V. B. Alekseyev, On the complexity of some algorithms of matrix multiplication, J. Algorithms 6 (1985) 71--85.
+\item
+  F. Rupniewski, \href{https://arxiv.org/abs/2209.11040}{Tensor rank of the direct sum of two copies of 2 × 2 matrix multiplication tensor is 14}, arXiv:2209.11040 (2022); published as Strassen\textquotesingle s rank additivity for small tensors, including tensors of rank less or equal 7, Linear Algebra Appl. 698 (2024) 448--478. The result is over ℂ.
+\item
+  J. Li, \href{https://arxiv.org/abs/2611.04502}{Upper bounds on the Strassen CP rank gap and symmetric rank gap of third-order tensors}, arXiv:2611.04502 (Nov 2026; not refereed).
+\item
+  W. Buczyńska, J. Buczyński, \href{https://arxiv.org/abs/1910.01944}{Apolarity, border rank and multigraded Hilbert scheme}, arXiv:1910.01944; Duke Math. J. 170 (2021) 3659--3702.
+\item
+  A. Conner, A. Harper, J. M. Landsberg, \href{https://arxiv.org/abs/1911.07981}{New lower bounds for matrix multiplication and the 3x3 determinant}, arXiv:1911.07981 (2019); Forum Math. Pi 11 (2023) e17.
+\item
+  T. Mańdziuk, \href{https://arxiv.org/abs/2609.12121}{Border rank lower bounds beyond weak border apolarity}, arXiv:2609.12121 (Sep 2026; not refereed).
+\item
+  A. Conner, \href{https://github.com/adconner/bapolar}{bapolar}, software for border apolarity (GitHub, accessed Nov 2026).
+\item
+  B. Lovitz, \href{https://arxiv.org/abs/2610.08504}{Explicit tensors beyond the linear flattening barrier}, arXiv:2610.08504 (Oct 2026; not refereed).
+\item
+  K. Bari, \href{https://arxiv.org/abs/2105.08171}{On the structure tensor of 𝔰𝔩ₙ}, arXiv:2105.08171 (2021); Linear Algebra Appl. 653 (2022) 266--286.
+\item
+  A. Cariow, G. Cariowa, Rationalized algorithm for computing the product of two sedenions, Open Comput. Sci. 2 (2012) 389--397.
+\item
+  A. Cariow, G. Cariowa, An algorithm for fast multiplication of sedenions, Inf. Process. Lett. 113 (2013) 324--331.
+\item
+  H. Lemley, \href{https://arxiv.org/abs/2609.11588}{Quasilinear multiplication in the Cayley--Dickson tower}, arXiv:2609.11588 (Sep 2026, revised Nov 2026; not refereed).
+\end{itemize}
+
+\end{document}

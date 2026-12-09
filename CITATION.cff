@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these results or verifiers, please cite the papers."
+title: "Tensor rank of the seven-dimensional cross product and of octonion multiplication: papers, certificates and verifiers"
+authors:
+  - family-names: Hopkins
+    given-names: Joseph
+license: MIT
+date-released: 2026-12-09
+preferred-citation:
+  type: article
+  title: "The tensor rank of the seven-dimensional cross product"
+  authors:
+    - family-names: Hopkins
+      given-names: Joseph
+  doi: 10.5281/zenodo.24992040
+  year: 2026
+  publisher:
+    name: Zenodo
+references:
+  - type: article
+    title: "The octonion threshold and the complex border rank of octonion multiplication"
+    authors:
+      - family-names: Hopkins
+        given-names: Joseph
+    doi: 10.5281/zenodo.24992214
+    year: 2026
+    publisher:
+      name: Zenodo

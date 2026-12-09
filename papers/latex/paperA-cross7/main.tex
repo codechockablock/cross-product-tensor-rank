@@ -1,0 +1,1033 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,longtable,booktabs,array,calc}
+\usepackage{newunicodechar}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{³}{\textsuperscript{3}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{ö}{\"o}
+\newunicodechar{ł}{\l{}}
+\newunicodechar{ń}{\'n}
+\newunicodechar{Λ}{\ensuremath{\Lambda}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{ι}{\ensuremath{\iota}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{ν}{\ensuremath{\nu}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{φ}{\ensuremath{\varphi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{ᵀ}{\textsuperscript{T}}
+\newunicodechar{ᵃ}{\textsuperscript{a}}
+\newunicodechar{ᵇ}{\textsuperscript{b}}
+\newunicodechar{ᵐ}{\textsuperscript{m}}
+\newunicodechar{ᵢ}{\textsubscript{i}}
+\newunicodechar{ᶜ}{\textsuperscript{c}}
+\newunicodechar{‖}{\ensuremath{\|}}
+\newunicodechar{′}{\ensuremath{{}'}}
+\newunicodechar{″}{\ensuremath{{}''}}
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}
+\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{⁸}{\textsuperscript{8}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+\newunicodechar{⁻}{\textsuperscript{$-$}}
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}
+\newunicodechar{₃}{\textsubscript{3}}
+\newunicodechar{₄}{\textsubscript{4}}
+\newunicodechar{₅}{\textsubscript{5}}
+\newunicodechar{₆}{\textsubscript{6}}
+\newunicodechar{₇}{\textsubscript{7}}
+\newunicodechar{₈}{\textsubscript{8}}
+\newunicodechar{ₖ}{\textsubscript{k}}
+\newunicodechar{ₘ}{\textsubscript{m}}
+\newunicodechar{ₚ}{\textsubscript{p}}
+\newunicodechar{ℂ}{\ensuremath{\mathbb{C}}}
+\newunicodechar{ℍ}{\ensuremath{\mathbb{H}}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{ℚ}{\ensuremath{\mathbb{Q}}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\newunicodechar{⅛}{1/8}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{↦}{\ensuremath{\mapsto}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{∏}{\ensuremath{\prod}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{≅}{\ensuremath{\cong}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{⊇}{\ensuremath{\supseteq}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{⊗}{\ensuremath{\otimes}}
+\newunicodechar{⊥}{\ensuremath{\perp}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{ⱼ}{\textsubscript{j}}
+\newunicodechar{𝔤}{\ensuremath{\mathfrak{g}}}
+\newunicodechar{𝔩}{\ensuremath{\mathfrak{l}}}
+\newunicodechar{𝔽}{\ensuremath{\mathbb{F}}}
+\newunicodechar{𝕆}{\ensuremath{\mathbb{O}}}
+\newunicodechar{𝕜}{\ensuremath{\Bbbk}}
+\newunicodechar{𝟙}{\ensuremath{\mathbf{1}}}
+
+\title{The tensor rank of the seven-dimensional cross product}
+\author{Joseph Hopkins\thanks{Companion paper: \emph{The octonion threshold and the complex border rank of octonion multiplication}.}\\[0.4ex] {\small Written with Claude (Anthropic; Opus 5.5 and Fable 5.2); see \emph{Use of AI}.}}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the real tensor rank of the seven-dimensional cross product satisfies \textbf{15 ≤ R(×₇) ≤ }18; numerically there is no decomposition with bounded factors at rank 16 or 17, so R(×₇) = 18 is plausible. Over ℂ the rank is at most 17: the split 3-form, a real form of the same complex tensor, is a sum of 17 rational rank-one tensors.
+
+The cross product u × v = Im(uv) on the imaginary octonions is the bilinear map that exists only in dimensions 3 and 7. Its tensor rank is the fewest multiplications any bilinear algorithm needs.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Lower bound.} The substitution method, the transitivity of G₂ on 2-planes, and Ja\textquotesingle Ja\textquotesingle\textquotesingle s formula for the rank of real matrix pencils.
+\item
+  \textbf{Upper bound.} An explicit decomposition with 18 terms and rational entries: 288 times the tensor is a sum of 18 rank-one tensors with integer coordinates of absolute value at most 18. The previous best upper bound, inherited from octonion multiplication, was 24.
+\end{itemize}
+
+The same cheap lower-bound method is exact for the complex numbers (3), the quaternions (8) and the 3-dimensional cross product (5). It falls short only at the exceptional objects, ×₇ and the octonions. That is numerical evidence that the exceptional dimension is a complexity threshold.
+
+We also prove border\textsubscript{ℂ}(×₇) = 14 (Theorem 3), by an exact 14-term border decomposition over ℚ(i, \ensuremath{\sqrt{3}}) and exact weak border apolarity, give a proof by hand of the lower bound that explains why 13 fails, and describe how its terms collapse (Section 5). Over ℝ the border rank is at most 17 for ×₇ and at most 15 for the split form (Propositions 5.1 and 5.4). The octonions are treated in a companion paper: the shared-factor tensors behind the threshold R(𝕆) ≥ 19, and the bounds 16 ≤ border\textsubscript{ℂ}(𝕆) ≤ 18. Routes to R(×₇) ≥ 16 that we tested and closed are recorded in Appendix A.
+\end{abstract}
+
+\section{Introduction and results}
+
+The question: does the exceptional dimension make multiplication more expensive?
+
+Hurwitz\textquotesingle s theorem says normed division algebras exist only in dimensions 1, 2, 4 and 8 (ℝ, ℂ, ℍ, 𝕆). Correspondingly, a vector cross product exists only in dimensions 3 and 7. These structures are exceptional, and the 7-dimensional ones sit behind G₂. We ask whether the bilinear complexity also sees this exceptional dimension.
+
+For a bilinear map, the real tensor rank R is the least number of products of linear forms needed to compute it. Known values:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Map
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dimension
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Real tensor rank
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ℂ multiplication & 2 & 3 & de Groote 1987 \\
+ℍ multiplication & 4 & 8 & Howell--Lafon 1975 \\
+3D cross product ×₃ & 3 & 5 & classical; also Theorem 1 below \\
+𝕆 multiplication & 8 & 18 ≤ R ≤ 24 & Jain 2026 \\
+7D cross product ×₇ & 7 & \textbf{15 ≤ R ≤ 18} (this note) & Theorems 1 and 2 \\
+\end{longtable}
+}
+
+Jain\textquotesingle s lower bound (5/2)n − 2 is exact for ℂ and ℍ and gives 18 for 𝕆, improving the bound 2n − 1 = 15 that Fiduccia and Zalcstein (1977) proved for every real algebra without zero divisors. Jain\textquotesingle s paper is a preprint, not yet refereed, and its upper bound 25 is a numerical decomposition certified to lie near an exact one, not a closed form. Before this note, the only upper bound known for ×₇ came from R(×₇) ≤ R(𝕆), since ×₇ is a restriction of octonion multiplication: 25 from Jain\textquotesingle s decomposition, then 24 from Marszałek\textquotesingle s (below).
+
+\textbf{Concurrent work (found 8 Dec 2026).} Pullagurla (preprint, 25 Nov 2026, not refereed) states 15 ≤ R\textsubscript{ℝ}(×₇) ≤ 19 and 13 ≤ R\textsubscript{ℂ}(×₇) ≤ 17, and at most 21 for the complexified octonions. The lower bound 15 and the complex upper bound 17 agree with Theorem 1 and Proposition 4.1 and were found independently; the real upper bound 18 of Theorem 2 and the complex border rank 14 of Theorem 3 are sharper than what is stated there. We checked that paper\textquotesingle s published complex 17-term decomposition: after a change of basis it is a real decomposition of the split form, as in Proposition 4.1. Marszałek (public repository, 2 Dec 2026) reports R(𝕆) ≤ 24 by a decomposition with an S₃ symmetry and an interval certificate; we checked it independently on 8 Dec 2026 from the published data, without running that repository\textquotesingle s code. The 24 printed terms sum to an integer tensor to 60 digits, and that tensor satisfies \textbar xy\textbar² = \textbar x\textbar²\textbar y\textbar² exactly, so it is octonion multiplication. A contraction test redone from the data confirms an exact real solution near the printed one; its Lipschitz bound was computed in floating point with a safety margin, not in interval arithmetic. The largest factor entry is about 4, so this is a decomposition and not a border approach. So 18 ≤ R(𝕆) ≤ 24.
+
+Rank here is ordinary tensor rank. Work on alternating 3-forms in few variables mostly uses skew-symmetric rank, the number of decomposable wedge terms (Arrondo--Bernardi--Macias Marques--Mourrain 2021). A single decomposable 3-vector has skew-symmetric rank 1 and tensor rank 5: it is ×₃. We found no published tensor rank, real or complex, for ×₇ or for a generic 3-form in seven variables.
+
+\textbf{Results.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Theorem 1} (Section 3). R(×₇) ≥ 15, by a real argument. The same argument gives R(×₃) = 5.
+\item
+  \textbf{Theorem 2} (Section 4). R(×₇) ≤ 18 over ℚ, by an explicit decomposition with rational entries. A Newton--Kantorovich certificate gives ≤ 19 independently.
+\item
+  \textbf{Proposition 4.1} (Section 4). The split 3-form has rank ≤ 17 over ℚ, so the complex rank of ×₇ is at most 17.
+\item
+  \textbf{Theorem 3} (Section 5). border\textsubscript{ℂ}(×₇) = 14, by an exact 14-term border decomposition over ℚ(i, \ensuremath{\sqrt{3}}) and exact weak border apolarity; Koszul flattenings give 13 (Wu 2026, Example 11). Section 5 also describes the limit of the decomposition and identifies ×₇ over ℂ with the coefficient tensor of ∏(zᵢ − zⱼ)³. The lower bound also has a proof by hand: each of the two apolarity tests needs its own three-dimensional space of rank-one tensors ending in the highest weight vector, and at r = 13 the two leave room for only one more line, which a three-case table excludes.
+\item
+  \textbf{Propositions 5.1 and 5.4} (Section 5). border\textsubscript{ℝ}(×₇) ≤ 17 and 14 ≤ border\textsubscript{ℝ}(φ′) ≤ 15, by exact border decompositions over ℚ and ℚ(\ensuremath{\sqrt{3}}). The compact form is a sum of five real decomposable 3-forms and not of four; for the split form four suffice numerically (Remark 5.3).
+\item
+  \textbf{Section 7.} R(𝕆) ≥ R(×₇) + 2, so R(×₇) ≥ 17 would give R(𝕆) ≥ 19.
+\end{enumerate}
+
+\textbf{Evidence and conjectures} (not proved). No real decomposition of ×₇ with bounded factors was found at rank 16 or 17, so R(×₇) = 18 is plausible (Section 6); the same kind of search found none of 𝕆 at rank 24, but one exists (Marszałek, checked in Section 1), so R(𝕆) ≤ 24 and a failed search is weaker evidence than it looked. The 4-plane lemma (Section 8) would give R(×₇) ≥ 16; it holds numerically.
+
+\textbf{The state of the bounds.} Every entry is proved; the gaps are the open problems of Section 8.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+rank
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+border rank
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+×₇ over ℝ (compact form) & 15--18 (Theorems 1, 2) & 14--17 (Theorem 3, Proposition 5.1) \\
+φ′ over ℝ (split form) & 14--17 (Proposition 4.1) & 14--15 (Proposition 5.4) \\
+×₇ over ℂ & 14--17 (Theorem 3, Proposition 4.1) & 14 (Theorem 3) \\
+𝕆 & 18--24 over ℝ (Jain; Marszałek) & 16--18 over ℂ (companion paper) \\
+\end{longtable}
+}
+
+Sections 3 and 4 treat the rank of ×₇ and Section 5 its border ranks. Section 6 collects the numerical evidence, Section 7 places ×₇ beside the composition algebras, and Section 8 lists the open problems.
+
+\section{Preliminaries}
+
+\textbf{The cross product.} Let V = Im 𝕆 ≅ ℝ⁷ with the standard inner product. For u, v ∈ V set u × v = Im(uv).
+
+\begin{itemize}
+\tightlist
+\item
+  The 3-form φ(u, v, w) = ⟨u × v, w⟩ is totally antisymmetric.
+\item
+  G₂ = Aut(𝕆) is exactly the stabilizer of φ in GL(V).
+\item
+  G₂ acts transitively on orthonormal pairs of V, hence on 2-planes (Harvey--Lawson 1982; Bryant 2005).
+\end{itemize}
+
+We view ×₇ as the tensor T ∈ V ⊗ V ⊗ V. Its slice at w ∈ V is the skew matrix L\textsubscript{w} = w × (·). For w ≠ 0, L\textsubscript{w} has rank 6, kernel ⟨w⟩ and image w\textsuperscript{⊥}.
+
+For g ∈ G₂ we have L\textsubscript{gw} = g L\textsubscript{w} gᵀ. So the restrictions of T to W and to gW differ only by a change of basis in the second and third factors.
+
+\textbf{The three forms.} GL(V) has two open orbits on the alternating 3-forms on V = ℝ⁷, and their union is dense: the orbit of φ, whose stabilizer is the compact group G₂, and the orbit of the split form φ′ (Section 4), whose stabilizer is the split real form of G₂ (Bryant 2005). Over ℂ there is a single open orbit: the stabilizer of φ in GL₇(ℂ) is the complex group G₂, of dimension 14 = 49 − 35 = dim GL₇ − dim Λ³ℂ⁷. So ×₇ and φ′ lie in different real orbits but are equivalent over ℂ, and they have the same complex rank and the same complex border rank.
+
+\textbf{Rank, border rank and restrictions.}
+
+\begin{itemize}
+\tightlist
+\item
+  R(T) is the least r with T = Σ\textsubscript{i≤r} aᵢ ⊗ bᵢ ⊗ cᵢ over ℝ.
+\item
+  R\textsubscript{ℂ}(T) is the same over ℂ. The border rank border\textsubscript{𝕜}(T), for 𝕜 = ℝ or ℂ, is the least r such that T is a limit of tensors of rank at most r over 𝕜; a border decomposition is a family of such tensors that tends to T. Border rank at most r is a closed condition, and border\textsubscript{ℂ}(T) ≤ border\textsubscript{ℝ}(T) ≤ R(T) and border\textsubscript{ℂ}(T) ≤ R\textsubscript{ℂ}(T) ≤ R(T).
+\item
+  For a subspace W ⊆ V of first arguments, T\textbar{}\textsubscript{W} denotes the tensor whose slices are \{L\textsubscript{w} : w ∈ W\}, viewed in W ⊗ V ⊗ V.
+\end{itemize}
+
+\textbf{Substitution lemma} (as in Landsberg--Michałek; Jain 2026). Let T ∈ A ⊗ B ⊗ C have rank r, and let T = Σ aᵢ ⊗ bᵢ ⊗ cᵢ be a decomposition.
+
+\begin{itemize}
+\tightlist
+\item
+  Projecting A along one aᵢ ≠ 0 kills that term. What remains is a tensor of rank ≤ r − 1 whose slices are those of T over the hyperplane aᵢ\textsuperscript{⊥} ⊂ A*.
+\item
+  Iterating dim A − k times gives:
+\end{itemize}
+
+\[R(T) \ge (\dim A - k) + \min_{W \subseteq A^*,\ \dim W = k} R\big(T|_W\big).\]
+
+\textbf{Ja\textquotesingle Ja\textquotesingle\textquotesingle s pencil formula} (Ja\textquotesingle Ja\textquotesingle{} 1979; the lower bound in the form used here is Sumi--Miyazaki--Sakata 2009, Theorem 3.5). A two-slice tensor (a real matrix pencil sX + tY) has a Kronecker canonical form:
+
+\begin{itemize}
+\tightlist
+\item
+  blocks L\textsubscript{εᵢ} and L\textsubscript{ηⱼ}ᵀ for its column and row minimal indices;
+\item
+  a regular part F of size N.
+\end{itemize}
+
+Its real rank is
+
+\[R(sX + tY) = \sum_i (\varepsilon_i + 1) + \sum_j (\eta_j + 1) + N + \delta(F),\]
+
+where δ(F) counts the invariant polynomials of F that do not split into distinct real linear factors.
+
+\section{Theorem 1: R(×₇) ≥ 15}
+
+\textbf{Theorem 1.} R(×₇) ≥ 15, and R(×₃) = 5.
+
+\textbf{Proof.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{Reduction to a pencil.} By the substitution lemma with k = 2, R(T) ≥ 5 + min R(T\textbar{}\textsubscript{W}) over 2-planes W. G₂ is transitive on 2-planes, so R(T\textbar{}\textsubscript{W}) is the same for every W.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Take W = span(e₁, e₂) with e₁, e₂ orthonormal, and put e₃ = e₁ × e₂.
+  \item
+    Then Q = span(e₁, e₂, e₃) is the imaginary part of a quaternion subalgebra, and V = Q ⊕ Q\textsuperscript{⊥} with dim Q\textsuperscript{⊥} = 4.
+  \end{itemize}
+\item
+  \emph{Block structure.} The pencil is P(s, t) = sL\textsubscript{e₁} + tL\textsubscript{e₂}. For q ∈ Q we have q × Q ⊆ Q and q × Q\textsuperscript{⊥} ⊆ Q\textsuperscript{⊥}, since ℍ · ℍℓ ⊆ ℍℓ. So P = P\textsubscript{Q} ⊕ P\textsubscript{Q\textsuperscript{⊥}}.
+\item
+  \emph{The block on Q.} P\textsubscript{Q} is the 3D cross-product pencil x ↦ (se₁ + te₂) × x, of rank 2 for every (s, t) ≠ 0.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Its column kernel contains the degree-1 polynomial vector se₁ + te₂.
+  \item
+    No constant vector lies in the kernel, since ker L\textsubscript{e₁} ∩ ker L\textsubscript{e₂} = ⟨e₁⟩ ∩ ⟨e₂⟩ = 0. So the column minimal index is ε = 1.
+  \item
+    By skew-symmetry the row minimal index is η = 1.
+  \item
+    The blocks L₁ (1 × 2) and L₁ᵀ (2 × 1) fill the 3 × 3 size, so there is no regular part. This block contributes 2 + 2 = 4.
+  \end{itemize}
+\item
+  \emph{The block on Q\textsuperscript{⊥}.} The cross product satisfies u × (v × x) + v × (u × x) = −2⟨u, v⟩x + ⟨u, x⟩v + ⟨v, x⟩u. On Q\textsuperscript{⊥} this gives J₁ = L\textsubscript{e₁} and J₂ = L\textsubscript{e₂} with Jᵢ² = −I and J₁J₂ = −J₂J₁.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Hence (sJ₁ + tJ₂)² = −(s² + t²)I, so the pencil is regular with N = 4.
+  \item
+    M = J₁⁻¹J₂ satisfies M² = −I, so its invariant polynomials are s² + t² twice. Each is irreducible over ℝ, so δ = 2.
+  \item
+    This block contributes 4 + 2 = 6.
+  \end{itemize}
+\item
+  \emph{Conclusion.} The Kronecker form of a direct sum is the union of the forms, so Ja\textquotesingle Ja\textquotesingle\textquotesingle s formula gives R(P) = 4 + 6 = 10. Hence R(×₇) ≥ 5 + 10 = 15.
+\item
+  \emph{Dimension 3.} For ×₃, one peel leaves P\textsubscript{Q}, of rank 4, so R(×₃) ≥ 5. An explicit integer decomposition with 5 terms gives equality. ∎
+\end{enumerate}
+
+\textbf{Remarks.}
+
+\begin{itemize}
+\tightlist
+\item
+  The pencil ranks 4 and 10 are confirmed numerically: exact fits at those ranks, failure one below.
+\item
+  The same argument for 𝕆 (six peels; a regular 8 × 8 pencil with δ = 4, so rank 12) recovers Jain\textquotesingle s bound 18.
+\item
+  The bound is the best this chain of reductions can give: the pencil level is tight (10 = 10), and some 3-plane restriction has rank exactly 11 = 1 + 10 (Section 6).
+\end{itemize}
+
+\section{Upper bounds on the rank: Theorem 2 and Proposition 4.1}
+
+\textbf{Theorem 2 (computer-assisted, exact).} The 7D cross product is a sum of 18 rank-one tensors with rational entries. So R(×₇) ≤ 18 over ℚ, and therefore over ℝ.
+
+\textbf{The certificate.} Let e₁, \ldots, e₇ be an orthonormal basis of V with e₃ = e₁ × e₂, e₅ = e₁ × e₄, e₆ = e₂ × e₄ and e₇ = e₃ × e₄. Then eᵢ × eⱼ = eₖ for (i, j, k) = 123, 145, 246, 347, 176, 257, 365 and their cyclic shifts. Let T{[}i{]}{[}j{]}{[}k{]} be the coefficient of eₖ in eᵢ × eⱼ. Then 288 · T = Σ m · a ⊗ b ⊗ c over the 18 rows of the two tables below, where m is an integer and a, b, c are integer vectors. Of the 378 coordinates, 125 are 0, and the largest is 18 in absolute value. Rows 1 to 10 are sparse. Rows 11 to 18 are dense and form four pairs: (11, 12), (13, 14), (15, 16), (17, 18).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+m
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+a
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+b
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+c
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & −288 & (1, 0, 0, 0, 0, 0, 0) & (0, 0, 0, 1, 0, 0, 0) & (0, 0, 3, 0, −2, −4, −4) \\
+2 & 144 & (0, 0, 0, 1, 0, 0, 0) & (0, 1, 0, 0, 0, 0, 0) & (6, 0, −3, 0, −8, −4, 8) \\
+3 & 8 & (2, 0, −1, 0, 0, 0, 0) & (0, 0, 0, 4, −1, 2, 0) & (0, 0, 9, 4, 0, −8, −16) \\
+4 & 16 & (0, 0, 0, 0, 4, 2, −1) & (2, 0, −1, 0, 0, 0, 0) & (0, 4, −1, 0, 0, 0, 0) \\
+5 & 8 & (0, 0, 0, 4, 0, 1, 2) & (1, −2, 0, 0, 0, 0, 0) & (8, 4, −5, −4, −16, 0, 8) \\
+6 & −16 & (4, −8, 0, −1, −2, 4, 0) & (0, 1, 2, 0, 0, 0, 0) & (2, 0, −1, 0, 0, 0, 0) \\
+7 & −32 & (0, 0, 0, 0, 2, 1, 4) & (0, 0, 0, 2, 3, 2, −2) & (0, 1, 2, 0, 0, 0, 0) \\
+8 & 48 & (0, 3, 0, 0, 4, 8, 8) & (0, 0, 0, 0, 2, 1, −2) & (0, 0, 1, 0, 0, 0, 0) \\
+9 & −24 & (0, 0, 0, 0, 2, 1, −2) & (3, 0, 0, 0, −1, −2, −2) & (0, 4, −1, −4, 0, 0, 0) \\
+10 & −24 & (0, 0, 3, 0, −2, −1, 2) & (0, 0, 0, 0, 1, 2, 2) & (0, 0, 1, 4, 0, 0, 0) \\
+\end{longtable}
+}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+m
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+a
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+b
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+c
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+11 & −3 & (3, −1, 1, 1, −3, 1, −1) & (1, 1, −3, −3, −1, 1, 1) & (6, −6, −3, −2, −2, −6, −2) \\
+12 & −1 & (9, −3, 3, −1, 3, −1, 1) & (1, 1, −3, 9, 3, −3, −3) & (2, −2, −5, 2, 2, 6, 2) \\
+13 & 3 & (1, −1, −1, −3, −1, 1, 1) & (3, 9, 3, 1, −3, 1, −1) & (6, −2, −1, 2, −2, −2, 6) \\
+14 & 1 & (3, −3, −3, 3, 1, −1, −1) & (1, 3, 1, −1, 3, −1, 1) & (6, −2, 11, −6, 6, 6, −18) \\
+15 & 3 & (1, 3, 1, 1, 1, 3, 1) & (1, −1, −1, −1, 1, 1, −3) & (2, 2, −15, −2, 6, −2, 2) \\
+16 & 1 & (1, 3, 1, −3, −3, −9, −3) & (3, −3, −3, 1, −1, −1, 3) & (6, 6, −9, 2, −6, 2, −2) \\
+17 & −1 & (1, 1, −3, −1, 1, 1, −3) & (3, −1, 1, 3, 3, 9, 3) & (2, 6, 11, 18, 6, −6, −6) \\
+18 & −3 & (1, 1, −3, 3, −3, −3, 9) & (3, −1, 1, −1, −1, −3, −1) & (2, 6, −1, −6, −2, 2, 2) \\
+\end{longtable}
+}
+
+\textbf{Proof.} For each of the 343 triples (i, j, k), Σ m · a{[}i{]} · b{[}j{]} · c{[}k{]} = 288 · T{[}i{]}{[}j{]}{[}k{]}, where the sum runs over the 18 rows. This is an identity between integers. Dividing by 288 gives 18 rank-one tensors with rational entries and sum T. ∎
+
+\textbf{Independent verification.} A separate program reads only the certificate and uses only the Python standard library and integer arithmetic. It checks that T is a 7D cross product (total antisymmetry and \textbar u × v\textbar² = \textbar u\textbar²\textbar v\textbar² − (u·v)²) and the 343 integer identities. It runs in under a second and rejects a certificate with one coordinate changed by 1. A second check with NumPy agrees.
+
+\textbf{A rational family.} The decomposition is one member of a family with four free parameters p, q, r, t. Outside finitely many hypersurfaces in the parameter space, explicit rational formulas give 18 rank-one terms with sum T, and for rational parameters the terms have rational entries. The identity is proved by a symbolic computation in the field ℚ(p, q, r, t), and it was tested with exact arithmetic at 493 random rational parameter values. The tables show the member p = q = r = 1/3, t = 1. Among the parameter values with numerators and denominators at most 4 (234,256 values; the formulas are defined at 199,136 of them), this member has the smallest largest coordinate, and at none of them does a term vanish. Let w = 1 + ri − qj − pk be a quaternion and t′ = −qr/(pt). The eight dense terms are built from w, wi, wj, wk, placed in span(e₄, \ldots, e₇), and from their imaginary parts, placed in span(e₁, e₂, e₃). They form four pairs, and the two terms of a pair differ by exchanging t and t′. The ten sparse terms depend on t only through t + t′.
+
+\textbf{The split form.} As a tensor, ×₇ is the alternating 3-form φ, and the orbit of φ under GL₇(ℝ) is open in the space of alternating 3-forms: its stabilizer is G₂, and 49 − 14 = 35 is the dimension of that space. So R(×₇) is the tensor rank of every 3-form in this orbit. There is one other open orbit, the forms of split type (see Bryant 2005). A representative φ′ has the entries of T, with the sign changed where two of the three indices are among 4, \ldots, 7. It is the 3-form of the cross product of the split octonions, and over ℂ it is obtained from φ by multiplying e₄, \ldots, e₇ by i. The formulas of the family hold for complex parameters. At t = iτ with τ rational, this change of basis turns the 18 terms into real rank-one tensors with rational entries and sum φ′. For p = q = r = 1/3, τ = 1 it gives 72 · φ′ = Σ m · a ⊗ b ⊗ c with 18 integer terms whose largest coordinate is 9; the certificate and its verifier are listed in Section 9. So a generic alternating 3-form in seven real variables, of either type, has tensor rank at most 18. For the split type Proposition 4.1 below lowers this to 17; whether ×₇ itself has rank 17 is open (Section 8).
+
+\textbf{How the decomposition was found.} Random starts of the solver of Section 6 reach rank-18 solutions about once in 14 starts. The solutions lie on families of different size: beyond rescaling and G₂ they have 10, 8, 7, 5 or 4 free parameters. On the common families the entries have algebraic degree above 100. On the rarest one (4 parameters, about one start in 300) the solution has 204 exact right angles among its 54 vectors. In a G₂ frame built from three of those vectors, with four coordinates fixed at simple fractions, every entry is an algebraic number of degree at most 8. The entries were computed to 2,400 digits and recognised by lattice reduction, which gave a first exact certificate over a number field of degree 8. The square roots in that field came from the choice of the fixed coordinates: with four other coordinates fixed, every entry is rational. Exact solutions at 283 random parameter values were then fitted by rational functions, which gave the family above.
+
+\textbf{Proposition 4.1} (computer-assisted, exact). Let φ′ be the real alternating 3-form with φ′(z, xₘ, yₘ) = 1 for m = 1, 2, 3, φ′(x₁, x₂, x₃) = 1 and φ′(y₁, y₂, y₃) = 2 in a basis z, x₁, x₂, x₃, y₁, y₂, y₃ of ℝ⁷. The quadratic form it defines is −z² + 2(x₁y₁ + x₂y₂ + x₃y₃) up to a constant, which is indefinite, so φ′ is of split type. Then φ′ is a sum of 17 rank-one tensors with rational entries. So the split 3-form has real rank at most 17. The same values in a complex basis define ×₇ (proof of Theorem 3), so ×₇ has complex rank at most 17.
+
+\textbf{The certificate.} In the basis above, 1920 · φ′ = Σ m · a ⊗ b ⊗ c over the 17 rows of the table, with integer weights m and integer vectors a, b, c. The largest coordinate is 40, and 176 of the 357 coordinates are 0.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+m
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+a ⊗ b ⊗ c
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 15 & (5, −2, −2, 0, −10, 10, −2) ⊗ (3, 2, 0, 0, 0, −10, 2) ⊗ (2, 0, 0, −3, 0, 0, 2) \\
+2 & −3 & (5, −2, 0, 0, 0, 10, −2) ⊗ (3, 2, 2, 0, 10, −10, 2) ⊗ (10, 0, −8, −15, −40, 0, 10) \\
+3 & 16 & (0, 0, 8, 15, 0, 0, 2) ⊗ (2, 0, 0, 15, 0, 0, −2) ⊗ (0, 1, 0, 0, 0, 0, 0) \\
+4 & 120 & (0, 1, 0, 0, 0, −1, 0) ⊗ (0, 1, 1, 0, 1, −1, 0) ⊗ (2, 0, 8, 15, 8, 0, −2) \\
+5 & −5 & (5, 0, 0, 0, 0, 0, −2) ⊗ (3, 0, 2, 0, −6, 0, 2) ⊗ (14, 8, 8, 15, 24, −24, 6) \\
+6 & −3840 & (1, 0, 0, 0, 0, 4, −2) ⊗ (0, 0, 0, 0, 1, −1, 0) ⊗ (0, 0, 0, 0, 1, 0, 0) \\
+7 & 40 & (1, 0, 0, 3, 0, 0, 0) ⊗ (3, 0, −8, −15, 0, 0, 0) ⊗ (5, 2, 2, 0, 0, 0, −2) \\
+8 & −16 & (0, 8, 0, −15, 0, 0, −2) ⊗ (2, 8, 8, 15, 0, 0, −2) ⊗ (0, 0, 1, 0, 0, 0, 0) \\
+9 & 24 & (1, 0, 0, −5, 0, 0, 0) ⊗ (5, 0, 8, 15, 0, 0, 0) ⊗ (3, 2, 2, 0, 0, 0, 2) \\
+10 & −15 & (3, −2, −2, 0, 6, −6, 2) ⊗ (5, 2, 0, 0, 0, 6, −2) ⊗ (6, 0, 0, −5, 0, 0, −2) \\
+11 & 16 & (2, 0, 0, 15, 0, 0, −2) ⊗ (0, 0, 8, 15, 0, 0, 2) ⊗ (4, 1, 1, 0, 0, 0, 0) \\
+12 & −120 & (0, 1, 1, 0, 1, −1, 0) ⊗ (0, 1, 0, 0, 0, −1, 0) ⊗ (2, 0, 0, 15, 0, 0, −2) \\
+13 & 5 & (3, −2, 0, 0, 0, −6, 2) ⊗ (5, 2, 2, 0, −6, 6, −2) ⊗ (18, 0, −8, −15, 24, 0, −6) \\
+14 & 3 & (3, 0, 0, 0, 0, 0, 2) ⊗ (5, 0, 2, 0, 10, 0, −2) ⊗ (22, 8, 8, 15, −40, 40, −10) \\
+15 & 32 & (1, 0, 0, 0, 0, 0, 0) ⊗ (0, 0, 1, 0, −15, 0, 0) ⊗ (2, 8, 8, 15, 0, 0, −2) \\
+16 & −5 & (3, 0, 2, 0, −6, 0, 2) ⊗ (5, 0, 0, 0, 0, 0, −2) ⊗ (18, 8, 0, −15, 0, 24, −6) \\
+17 & 3 & (5, 0, 2, 0, 10, 0, −2) ⊗ (3, 0, 0, 0, 0, 0, 2) ⊗ (10, 8, 0, −15, 0, −40, 10) \\
+\end{longtable}
+}
+
+\textbf{Proof.} For each of the 343 triples (i, j, k), Σ m · a{[}i{]} · b{[}j{]} · c{[}k{]} = 1920 · φ′{[}i{]}{[}j{]}{[}k{]}, an identity between integers. An independent verifier checks the same decomposition, written in the split-octonion basis, against a Cayley--Dickson construction of the split octonions, and confirms that their 3-form is ×₇ after a complex change of basis. \texttt{python3\ -I\ border14/\allowbreak{}b14\_\allowbreak{}s17\_\allowbreak{}verify.py\ border14/\allowbreak{}data/\allowbreak{}s17/\allowbreak{}cert\_\allowbreak{}split\_\allowbreak{}rank17\_\allowbreak{}rational.json} prints VERIFIED, and a copy with one coordinate changed by 1/1000 fails in 49 entries. ∎
+
+\textbf{How it was found.} Unrestricted real searches at rank 17 end at exact decompositions with bounded factors in about one start in five. Their solution sets have 16 to 21 dimensions, of which split G₂ accounts for 14. On the rarest, with 16, seven of the 51 factor vectors (the a, b and c of the 17 terms) are null for the invariant quadratic form of signature (3, 4), and they span a 4-plane on which φ′ vanishes and the form has signature (2, 2). Fixing those factors at rational positions leaves two parameters, and on one rational curve in them every coordinate is rational. For the compact form no bounded real rank-17 decomposition was found (Section 5).
+
+A second certificate, at rank 19 (computer-assisted; weaker than Theorem 2 and independent of it). The 7D cross product has an exact real decomposition with 19 rank-one terms.
+
+\textbf{Setup.} A rank-19 decomposition is a point x ∈ ℝ³⁹⁹ (19 terms × 21 coordinates), and F(x) = Σ a ⊗ b ⊗ c − T ∈ ℝ³⁴³.
+
+\begin{itemize}
+\tightlist
+\item
+  A numerical solution has residual 2.5·10⁻¹⁵.
+\item
+  Its Jacobian has full rank 343 (smallest singular value about 9.5·10⁻⁴), so the point is regular.
+\item
+  We fix 56 coordinates, chosen by pivoted Gram--Schmidt, at dyadic rationals (multiples of 2⁻⁶⁰). This leaves a square polynomial system G(y) = 0 in 343 unknowns.
+\item
+  y₀ is a dyadic point (multiples of 2⁻⁶⁰), and Y is an approximate inverse of J₀ = G′(y₀) with entries that are multiples of 2⁻⁴⁰.
+\end{itemize}
+
+\textbf{Kantorovich theorem} (Ortega--Rheinboldt 1970). Suppose:
+
+\begin{itemize}
+\tightlist
+\item
+  ‖J₀⁻¹‖ ≤ β and ‖J₀⁻¹G(y₀)‖ ≤ η;
+\item
+  G′ is L-Lipschitz on the closed ball B(y₀, ρ);
+\item
+  h = βLη ≤ 1/2 and 2η ≤ ρ.
+\end{itemize}
+
+Then G has a root within 2η of y₀.
+
+\textbf{The certificate} (∞-norms throughout; every quantity except L is computed in exact integer arithmetic):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How obtained
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+δ = ‖I − YJ₀‖ & exact integer product & ≤ 1.663·10⁻¹⁰ \\
+β = ‖Y‖ / (1 − δ) ≥ ‖J₀⁻¹‖ & exact & 7.933·10³ \\
+‖G(y₀)‖ & exact & 3.781·10⁻¹⁶ \\
+η = β ‖G(y₀)‖ & exact & 3.0·10⁻¹² \\
+L = 3r · 2(M + ρ), with M = max \textbar y₀\textbar{} and ρ = 10⁻⁶ & analytic & ≤ 185.53 \\
+h = βLη & exact & 4.41·10⁻⁶ ≤ 1/2 \\
+\end{longtable}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{The Lipschitz bound.} Each entry of G′ is a product of two coordinates. For y, z in the ball, \textbar y\textsubscript{p} y\textsubscript{q} − z\textsubscript{p} z\textsubscript{q}\textbar{} ≤ 2(M + ρ)‖y − z‖. Each row has at most 3r = 57 nonzero entries.
+\item
+  \emph{Conclusion.} An exact real root lies within 6·10⁻¹² of y₀. Together with the 56 fixed coordinates, it is an exact rank-19 decomposition. ∎
+\end{itemize}
+
+\textbf{Independent verification.} A separate short program reads only the certificate file. It uses pure integer and rational arithmetic and runs in 1.5 s.
+
+\begin{itemize}
+\tightlist
+\item
+  It rebuilds 𝕆 by Cayley--Dickson doubling.
+\item
+  It checks that T is a genuine 7D cross product: antisymmetry, orthogonality, and \textbar u × v\textbar² = \textbar u\textbar²\textbar v\textbar² − (u·v)² on 200 random integer pairs.
+\item
+  It recomputes every quantity in the table and asserts h ≤ 1/2.
+\end{itemize}
+
+\textbf{Why not rank 18 this way.} Rank-18 tensors have 18 · 19 = 342 \textless{} 343 parameters, and at our rank-18 solutions the Jacobian has rank only 320. The equations are degenerate there, so no numerical certificate can apply. This is why Theorem 2 is proved with an exact decomposition.
+
+\textbf{Symmetric decompositions do not help.} If a finite subgroup H of G₂ permutes the 18 terms, only the H-invariant equations remain, and that smaller system could be regular. We tested the three configurations whose counts allow this: one orbit of a dihedral group of order 18, three orbits of an S₃ that contains the centre of SU(3), and the sign-change group (ℤ₂)³ with orbits of 8, 8 and 2 terms. In each the search stalls at a positive residual, while the same solver without symmetry finds rank-18 solutions. This is numerical evidence, and not every finite subgroup was tried (scripts and logs in \texttt{runs/\allowbreak{}cross7-dihedral-20261130-1810/\allowbreak{}}).
+
+\section{Border rank of ×₇}
+
+This section proves border\textsubscript{ℂ}(×₇) = 14 (Theorem 3) and collects the real border ranks: border\textsubscript{ℝ}(×₇) ≤ 17 for the compact form (Proposition 5.1) and 14 ≤ border\textsubscript{ℝ}(φ′) ≤ 15 for the split form (Proposition 5.4). The lower bound uses weak border apolarity, stated first, and also has a proof by hand (Why 13 is impossible); the companion paper applies the same method to 𝕆.
+
+\textbf{The method} (weak border apolarity; Buczyńska--Buczyński, Conner--Harper--Landsberg). Let S = Sym A* ⊗ Sym B* ⊗ Sym C*, graded by multidegree (i, j, k), and let T\textsuperscript{⊥} ⊆ S be the forms that annihilate T. If border\textsubscript{ℂ}(T) ≤ r, there is an ideal I ⊆ T\textsuperscript{⊥} whose component I\textsubscript{ijk} has codimension min(r, dim S\textsubscript{ijk}) in each multidegree, and which is fixed by a Borel subgroup of the stabilizer of T. (I is a limit of the ideals of r points whose spans approach T; the set of such limits is closed and stable under the stabilizer, so it contains a Borel-fixed point.) Because I is an ideal, multiplication by linear forms stays inside it, which gives two tests on the bilinear components:
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{(210) and (120).} For a pair of factors, U = I₁₁₀\textsuperscript{⊥} ⊆ A ⊗ B has dimension r and contains T(C*). Since A*·I₁₁₀ ⊆ I₂₁₀, which has codimension r, its annihilator (A ⊗ U) ∩ (S²A ⊗ B) has dimension at least r. The same holds with the two factors swapped.
+\item
+  \emph{(111).} For a triple of bilinear components, I₁₁₀·C* + I₁₀₁·B* + I₀₁₁·A* ⊆ I₁₁₁, so it has codimension at least r in A* ⊗ B* ⊗ C*.
+\item
+  \emph{Use.} If no Borel-fixed choice of U passes the tests, then border\textsubscript{ℂ}(T) \textgreater{} r. Borel subgroups are conjugate, so any one may be used; we fix one by a generic functional on the weights. The candidates for U form finitely many \emph{pieces}: locally closed sets cut out by polynomial equations and inequations in at most two parameters (Schubert cells split by case distinctions). A piece without parameters is \emph{isolated}; one with parameters is a \emph{family}.
+\end{itemize}
+
+\begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figure1}\caption{The tests of weak border apolarity, by multidegree (Section 5)}\end{figure}
+
+The tests in degree 3 come from one more linear form. The square, closure and tangent-space tests in degree 4 are used for 𝕆 at r = 16 (companion paper).
+
+\textbf{Theorem 3} (computer-assisted, exact). border\textsubscript{ℂ}(×₇) = 14.
+
+\textbf{Proof.} \emph{Upper bound.} Over ℂ, ×₇ is the alternating trilinear form φ with φ(z, xₘ, yₘ) = 1 for m = 1, 2, 3, φ(x₁, x₂, x₃) = 1 and φ(y₁, y₂, y₃) = 2, in a basis z, x₁, x₂, x₃, y₁, y₂, y₃ of weight vectors of a maximal torus of G₂, of weights 0 for z, θₘ for xₘ and −θₘ for yₘ, where θ₁ + θ₂ + θ₃ = 0. The change of basis from the octonion units has entries in ℚ(i). Let g = diag(1, −1, −1, 1, −1, −1, 1) in this basis, an involution in G₂, and let t = ε². Take the eight vectors a, b, c, p₀, q₀, p₁, q₁, d of Laurent polynomials in t listed below, and multiply every coordinate of every vector by ε\textsuperscript{−w}, where w = 1 for x₁ and y₂, w = −1 for x₂ and y₁, and w = 0 for z, x₃ and y₃; this is the action of the one-parameter subgroup of the torus on which θ₁, θ₂, θ₃ take the values 1, −1, 0. Then the 14 rank-one tensors a ⊗ b ⊗ c, c ⊗ a ⊗ b, b ⊗ c ⊗ a, −gc ⊗ gb ⊗ ga, −gb ⊗ ga ⊗ gc, −ga ⊗ gc ⊗ gb, the six p ⊗ q ⊗ gp, gp ⊗ p ⊗ q, q ⊗ gp ⊗ p for (p, q) = (p₀, q₀) and (p₁, q₁), and t⁻² d ⊗ d ⊗ d and −t⁻² gd ⊗ gd ⊗ gd sum to φ + O(ε) exactly. So φ is a limit of tensors of rank ≤ 14. The terms form orbits of sizes 6, 3, 3 and 2 under the group generated by the cyclic shift of the three factors and the map u ⊗ v ⊗ w ↦ −gw ⊗ gv ⊗ gu, both of which fix φ; the orbits of the (p, q) terms have size 3 because gq₀ = −q₀ and gq₁ = −q₁. The verifier rebuilds ×₇ from the Cayley--Dickson octonions, checks the change of basis exactly and expands the sum over ℚ{[}x{]}/(x⁴ − x² + 1), which contains i and \ensuremath{\sqrt{3}}. (A Newton--Kantorovich certificate for a torus degeneration of a rank-15 tensor gave the weaker bound 15 earlier.)
+
+The vectors in the upper bound of Theorem 3, written as (z, x₁, x₂, x₃, y₁, y₂, y₃), with t = ε² and u = 1 − (5\ensuremath{\sqrt{3}}/36)t − (5/216)t² − (1915\ensuremath{\sqrt{3}}/186624)t³:
+
+\begin{itemize}
+\tightlist
+\item
+  a = (−1/(12t²), −1/(12t²), \ensuremath{\sqrt{3}} i/(32t²), 0, 0, 11\ensuremath{\sqrt{3}} i/27, 0)
+\item
+  b = (it, 0, 3(5\ensuremath{\sqrt{3}} t + 12)/32, −12t², −it(2\ensuremath{\sqrt{3}} t − 9)/2, −4t²/27, 1)
+\item
+  c = (it, −it, −3(\ensuremath{\sqrt{3}} t + 12)/32, 0, −9it/2, t²(4015\ensuremath{\sqrt{3}} t − 2176)/864, 1)
+\item
+  p₀ = (t(t + 3\ensuremath{\sqrt{3}})/36, 1, −9\ensuremath{\sqrt{3}} i/16, 0, 0, 8it/3, i(3t − 4\ensuremath{\sqrt{3}})/8)
+\item
+  q₀ = (0, −(19t² + 20\ensuremath{\sqrt{3}} t − 48)/(72t²), 3i(7\ensuremath{\sqrt{3}} t² + 128t + 128\ensuremath{\sqrt{3}})/(512t²), 0, −(2t + 3\ensuremath{\sqrt{3}})/(6t), −4i(13t² − 36)/(81t), 0)
+\item
+  p₁ = (0, −it(31\ensuremath{\sqrt{3}} t + 256)/512, −9(\ensuremath{\sqrt{3}} t + 4)/32, t²/12, 0, 22t²/27, 1)
+\item
+  q₁ = (0, (9\ensuremath{\sqrt{3}} t − 32)/(24t²), −i(9t − 16\ensuremath{\sqrt{3}})/(32t²), 0, \ensuremath{\sqrt{3}}/(8t), −4i/t, 0)
+\item
+  d = (it/12, u, 0, −4t²/9, −\ensuremath{\sqrt{3}} t/4, 8it/3, u)
+\end{itemize}
+
+\emph{Lower bound.} Weak border apolarity at r = 13 excludes border\textsubscript{ℂ}(×₇) ≤ 13, and with it every smaller value. The stabilizer of φ in GL(A) × GL(B) × GL(C) has Lie algebra 𝔤₂ ⊕ ℂ², of dimension 16, and 𝔤₂ acts by the same matrices on the three factors. We use the Borel subalgebra spanned by the torus and the six positive root vectors. The module (A ⊗ B)/φ(C*) has dimension 42 and 19 weights, of multiplicities 1, 2, 3 and 6. If border\textsubscript{ℂ}(×₇) ≤ 13, it contains a Borel-stable subspace of dimension 6 whose preimage in A ⊗ B passes the tests (210) and (120). We list these subspaces weight by weight, taking each weight component in a Schubert cell with affine parameters. Every rank that depends on the parameters is decided by elimination with case distinctions. A case distinction (a polynomial vanishes or does not) is exhaustive over every field, and a case is discarded only when its Gröbner basis contains 1, which excludes solutions over every field containing ℚ; so the pieces cover every point over ℂ. There are 40 pieces: 27 single points (13 of them reached through parameters that the equations then fix), 8 affine lines, 4 lines with one or two points removed, and one affine plane. At every point of every piece at least one of the two tests fails. A proof by hand follows in Why 13 is impossible. ∎
+
+\begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figure2}\caption{Weights of (A ⊗ B)/φ(C*) for ×₇ under the maximal torus of G₂ (exact7/x7\_lib.sage)}\end{figure}
+
+A weight component can vary only where the multiplicity is above 1: at the centre, at the short roots and at the long roots.
+
+\textbf{Checks.} We also listed all Borel-stable subspaces over 𝔽ₚ directly for p = 5, 7, 11 and 13: there are 105, 153, 273 and 345 of them, and none passes. These are the numbers of 𝔽ₚ-points of the 40 pieces, 27 + p² + 8p + (p − 1) + 3(p − 2) = p² + 12p + 20. A second enumeration, written separately in the full space A ⊗ B, gives the same numbers for p = 5 and 7. On 13 general points both tests return exactly 13. Conner\textquotesingle s border-apolarity program bapolar did not finish on this tensor. The Koszul flattening Λ³A ⊗ B* → Λ⁴A ⊗ C of ×₇ (Landsberg--Ottaviani 2015) is a 245 × 245 matrix of full rank, computed modulo two primes. A rank-one tensor contributes rank at most 20, so it gives border\textsubscript{ℂ}(×₇) ≥ 245/20, that is, at least 13; the proof above does not need it. Its size caps it at 13, and no Koszul flattening of a 7 × 7 × 7 tensor gives more (Lovitz 2026).
+
+\textbf{The value 14 is not excluded.} At r = 14 there are 60 pieces, and 13 of them pass (210) and (120). One is a projective plane of candidates. Over 𝔽₅, 54,403 of the 85,184 = 44³ triples (44 passing subspaces for each pair of factors) of passing subspaces pass the (111) test, and for all of these the ideal generated by the bilinear parts still has codimension at least 14 in the multidegrees (2,1,1), (1,2,1) and (1,1,2). So these tests do not exclude 14, and the upper bound of Theorem 3 shows that 14 is the value.
+
+\textbf{Numerical searches.} The degeneration search used for 𝕆 in the companion paper looks for a tensor of rank r that agrees with the target on every coordinate of weight ≤ 0 for a one-parameter subgroup λ of the torus. Only the signs of the coordinate weights matter, and for ×₇ a generic λ gives one of 24 sign patterns. Rank-15 solutions exist for all 24 (222 in 4,800 random starts). At rank 14 none was found in 792,000 random starts (33,000 for each pattern), nor in 86,400 starts of a wider search that lets several terms merge in the limit (nine merging patterns, all 24 sign patterns). So this search misses the border rank of ×₇: the decomposition above is not a fixed tensor pulled by a one-parameter subgroup, since its vectors depend on t before the torus limit. In an unrestricted complex minimisation at rank 14, 6 of 100 random starts do not stall: the error keeps falling as a power of the size of the terms (2\% after 120,000 iterations), and the 14 points of such a run approach a single point (the decomposition above has four limit points instead). At rank 13, which Theorem 3 excludes, all 56 starts stall at an error of 31\% or more. Followed further with a twisted alternating symmetry imposed, such runs led to the decomposition of Theorem 3 (next paragraph). Since Theorem 1 gives R(×₇) ≥ 15 over ℝ, no lower bound on complex border rank can improve it.
+
+\textbf{How the decomposition was found.} We imposed the symmetry generated by the cyclic rotation of the three factors and by the swap of the first and third composed with g. Rank-14 runs under it keep falling: their error follows 0.380 · s\textsuperscript{−1/7} in the size s of the terms, up to s = 8·10¹⁰. In a frame fixed by the centraliser of g in G₂, such a run is a border decomposition with two orders of cancellation in t = ε² (the terms have size t⁻², and in their sum the coefficients of t⁻² and t⁻¹ vanish), followed by a limit along a one-parameter subgroup of the torus. Its exact equations have a 38-dimensional solution set near the run. With 44 coefficients set to zero, the solutions form a rational three-parameter family over ℚ(i, \ensuremath{\sqrt{3}}), in which one coefficient is forced to be −i\ensuremath{\sqrt{3}}/2. The vectors listed in the proof of Theorem 3 are one member of that family.
+
+\subsection{Why 13 is impossible: a proof by hand}
+
+The lower bound of Theorem 3 also has a proof by hand, which explains it: each of the tests (210) and (120) needs its own three-dimensional space of rank-one tensors ending in the highest weight vector y₃, and at r = 13 the two spaces leave only one further line, which step 5 excludes. Write U′ = U/φ(C*), a Borel-stable subspace of dimension r − 7 of (A ⊗ B)/φ(C*) ≅ 1 ⊕ 27 ⊕ 𝔤₂. Weights are written in the coordinates of the simple roots α₁ (short) and α₂ (long) (so θ₁ = α₁ and θ₂ = α₁ + α₂ in the notation of Theorem 3). The height of a weight is the sum of its coordinates, so y₃, x₂, x₁, z, y₁, y₂, x₃ have heights 3, 2, 1, 0, −1, −2, −3; F\textsubscript{k} is the span of the first k of them, the only Borel-stable subspace of dimension k. A test "reaches n" when the space it computes, the first prolongation, has dimension n; it passes at r when n ≥ r. The proof has four cases: y₃ ⊗ y₃ ∉ U′ (step 2); x₁ ⊗ y₃ ∉ U′, where (210) reaches at most 12, or y₃ ⊗ x₁ ∉ U′, where (120) does (step 4); and both in U′ (step 5). Step 1 is used throughout: it lets every count be made inside A ⊗ U′.
+
+Read U as a space of linear maps A* → B. The space tested by (210), (A ⊗ U) ∩ (S²A ⊗ B), is then its first prolongation in Cartan\textquotesingle s sense. For the span of r general rank-one maps aᵢ ⊗ bᵢ it is spanned by the aᵢ ⊗ aᵢ ⊗ bᵢ, so it has dimension exactly r.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{The slices contribute nothing.} An element of the prolongation of φ(C*) alone would be symmetric in two slots and alternating in two, hence zero. So the prolongation embeds into A ⊗ U′.
+\item
+  \emph{Every candidate contains y₃ ⊗ y₃.} The weight (4,2) occurs only in the 27, spanned by y₃ ⊗ y₃. A Borel-stable U′ without it lies in 1 ⊕ 𝔤₂, so U lies in the span of the alternating tensors and the invariant quadratic form. As maps this is the conformal algebra co(7) = so(7) ⊕ ℂ, whose first prolongation has dimension 7 (a classical computation, see Kobayashi 1972, Chapter I; checked directly here), less than r.
+\item
+  \emph{Rank-one spaces.} For b ∈ B let K\textsubscript{b} = \{a ∈ A : a ⊗ b ∈ U\}. Then S²K\textsubscript{b} ⊗ b lies in the prolongation. The raising operators kill y₃, so K\textsubscript{y₃} is Borel-stable and equals some F\textsubscript{k}. For (120) the corresponding space is \{b ∈ B : y₃ ⊗ b ∈ U\}.
+\item
+  \emph{Forcing lemma.} If (210) reaches 13, then x₁ ⊗ y₃ ∈ U′, so K\textsubscript{y₃} ⊇ F₃ = ⟨y₃, x₂, x₁⟩. By the swap of the two factors, if (120) reaches 13 then y₃ ⊗ x₁ ∈ U′. The Borel-stable U′ that contain y₃ ⊗ y₃ but not x₁ ⊗ y₃ form 14 families with at most two parameters. All highest weights of S²A ⊗ B have height ≥ 3, so below that height the prolongation is bounded by the weights above it. A short computation at the two weights of height 2 shows that nothing contributes there; the vectors that could contribute, z ⊗ y₃ and z ⊗ x₂, both raise to x₁ ⊗ y₃. Counting the 13 weights of height ≥ 3 family by family gives at most 12. Exactly two configurations reach 12: a diagonal one, whose rank-one tensors include y₃ ⊗ y₃, x₂ ⊗ x₂ and x₁ ⊗ x₁, and a curve in one family.
+\item
+  \emph{No room for both.} With both rank-one spaces, U′ contains the five rank-one tensors y₃ ⊗ y₃, x₂ ⊗ y₃, y₃ ⊗ x₂, x₁ ⊗ y₃ and y₃ ⊗ x₁. At r = 13 one more line remains, and Borel-stability puts it at one of three weights. The same weight-by-weight count gives:
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+U′ beyond the five rank-one tensors
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(210)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(120)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+nothing (r = 12) & 9 & 9 \\
+x₂ ⊗ x₂ & 12 & 12 \\
+a line of ⟨x₁ ⊗ x₂ − x₂ ⊗ x₁, y₃ ⊗ z⟩ other than the two below & 12 & 12 \\
+z ⊗ y₃ (modulo φ(C*)) & 13 & 12 \\
+y₃ ⊗ z & 12 & 13 \\
+the invariant of weight 0 & 9 & 9 \\
+\end{longtable}
+}
+
+The line z ⊗ y₃ is rank-one and ends in y₃: it enlarges K\textsubscript{y₃} to F₄ and adds z ⊗ z ⊗ y₃ to the prolongation. The swap of the two factors exchanges the tests and the lines z ⊗ y₃ and y₃ ⊗ z. So no candidate passes both tests at r = 13. ∎
+
+At r = 14 there is room for both rank-one spaces, x₂ ⊗ x₂ and a line of the weight space (2,1). Every such line gives at least 15 in both tests (16 in one test for z ⊗ y₃ and for y₃ ⊗ z); this is the projective plane of passing candidates above. Every step is also checked by machine; in particular, the 14 families agree with a direct enumeration over 𝔽₁₁ and 𝔽₁₃ (\texttt{exact7/\allowbreak{}FORCING.md}, \texttt{exact7/\allowbreak{}x7\_\allowbreak{}forcing\_\allowbreak{}check.sage}).
+
+\textbf{Where the decomposition of Theorem 3 lands.} Its limit space U ⊂ A ⊗ B (next subsection) passes both tests with exactly 14. Apply a generic element of G₂ and then the limit along a dominant regular one-parameter subgroup of the torus. Both fix φ, and border apolar ideals form a closed set, so the result is the (1,1,0) part of a border apolar ideal. It is Borel-stable, so it lies on one of the 13 passing pieces. It is a point of the projective plane: the five rank-one tensors, x₂ ⊗ x₂ and the line spanned by x₁ ⊗ x₂ + x₂ ⊗ x₁ + 3(y₃ ⊗ z + z ⊗ y₃), with 15 in both tests. So the decomposition degenerates to the configuration that is one dimension too big at r = 13. Another member of the three-parameter family of certificates gives the same point. Among the 13 pieces, only the general member of one family and one isolated point reach exactly 14 in both tests, and neither contains both rank-one spaces; whether they carry border decompositions is open (\texttt{exact7/\allowbreak{}WHY14.md}, \texttt{exact7/\allowbreak{}x7\_\allowbreak{}why14.sage}).
+
+\subsection{The structure of the 14-term decomposition}
+
+\textbf{Where the terms go.} As ε → 0 the 14 terms tend to only four rank-one tensors, all in the null plane P = ⟨x₁, y₃⟩, for which P × P = 0. One is x₁ ⊗ x₁ ⊗ x₁, the limit of the three terms built from (p₀, q₀) and the two built from d. The others are the three placements of x₁ ⊗ y₃ ⊗ y₃, each the limit of two terms built from a, b, c and one built from (p₁, q₁). The limits of the spans of these four clusters have dimensions 5, 3, 3 and 3, and together they span only 13 dimensions. Their one dependency is the tangent tensor x₁ ⊗ y₃ ⊗ y₃ + y₃ ⊗ x₁ ⊗ y₃ + y₃ ⊗ y₃ ⊗ x₁ of y₃ ⊗ y₃ ⊗ y₃ in the direction x₁: it lies in the limit span of the cluster at x₁ ⊗ x₁ ⊗ x₁, and its three summands lie in those of the other three clusters. The limit of the span of all 14 terms is that 13-dimensional space plus φ. So φ is not in the span of the limit scheme, the limit of the 14 points as a scheme of length 14 supported at the four points. It appears only in the limit of the spans, in the one direction that the dependency leaves free. In terms of ideals: in multidegree (1,1,1) the limit of the ideals of the 14 points is smaller than the ideal of the limit scheme, which is its saturation, so the limit ideal is not saturated. In the first two factors the limit space U ⊂ A ⊗ B has dimension 14, and the spaces tested by (210) and (120) both have dimension exactly 14, the least allowed. At r = 13 every Borel-stable candidate of the lower bound reaches at most 12 in one of the two tests. For the rank-14 border decomposition of M⟨3,2,3⟩ given by Smirnov (2013, Table 4) the same two dimensions are 16 and 17, so the exact fit is not automatic. All of this is exact over ℚ{[}x{]}/(x⁴ − x² + 1), for both certificates (\texttt{border14/\allowbreak{}b14\_\allowbreak{}why14\_\allowbreak{}scheme\_\allowbreak{}exact.py}, \texttt{border14/\allowbreak{}b14\_\allowbreak{}why14\_\allowbreak{}apolarity.py}).
+
+\begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figure3}\caption{Where the 14 terms of Theorem 3 go as ε → 0 (border14/b14\_why14\_scheme\_exact.py)}\end{figure}
+
+The dependency is the only thing that keeps the four limit spans from adding up to 14 dimensions; φ fills the missing direction only in the limit of the spans.
+
+\textbf{The cubed Vandermonde.} Over ℂ, in the weight basis of the proof of Theorem 3, ×₇ is the coefficient tensor of ∏\textsubscript{i<j}(zᵢ − zⱼ)³ up to scalings. Precisely, let C{[}a, b, c{]} be the coefficient of z₁ᵃz₂ᵇz₃ᶜ in ∏\textsubscript{i<j}(zᵢ − zⱼ)³. Then C{[}p(i), p(j), p(k){]} = 20 sᵢsⱼsₖ φᵢⱼₖ for all 343 entries. On z, x₁, x₂, x₃, y₁, y₂, y₃ the exponents are p = 3, 0, 4, 5, 6, 2, 1 and the scalings are s = 1, 1, 1, 3/20, 1/20, 3/4, −2 (checked exactly, \texttt{border14/\allowbreak{}b14\_\allowbreak{}why14\_\allowbreak{}vandermonde.py}). Under the principal SL₂ of G₂, ℂ⁷ is the space S⁶ℂ² of binary sextics, and φ is the third transvectant (f, g) ↦ (f, g)₃, an SL₂-equivariant alternating product S⁶ℂ² × S⁶ℂ² → S⁶ℂ² (Wu 2026, Example 11). The SL₂-invariants in Λ³S⁶ℂ² form a line, so this fixes φ up to scale, and the formula above makes it explicit. So ∏\textsubscript{i<j}(zᵢ − zⱼ)³ is a limit of sums of 14 products f(z₁)g(z₂)h(z₃) of polynomials, and not of 13 (Theorem 3). It is a sum of 17 such products with rational coefficients (Proposition 4.1 with the scalings above). In these coordinates the limit described above reads simply. The four limit points are 1·1·1 and the three placements of 1·z·z, and the dependency is z₁z₂ + z₁z₃ + z₂z₃. The 13-dimensional span consists of polynomials of degree at most 3 in each variable, while ∏(zᵢ − zⱼ)³ has degree 6. The same polynomial is Laughlin\textquotesingle s ν = 1/3 wave function for three particles in the seven orbitals zᵐ of the lowest Landau level. Its symmetry algebra in 𝔤𝔩₇ is 𝔤₂, and its tensor border rank is 14.
+
+\textbf{Every alternating 3-form in seven variables.} The orbit of φ is open and dense in Λ³ℂ⁷ (Section 2), and border rank at most 14 is a closed condition. So every alternating 3-tensor in seven variables has border rank at most 14, with equality for a generic one. Over ℝ the two open orbits, of the compact and the split form, have dense union (Section 2), so every real alternating 3-tensor in seven variables has real border rank at most 17 (Propositions 5.1 and 5.4). For comparison, generic alternating 3-forms in n variables have border rank 5 for n = 3 and, in numerical searches, 8, 10, about 18 and about 22 for n = 5, 6, 8 and 9.
+
+\subsection{Real border ranks}
+
+\textbf{Rank 17 is a border, not a floor.} The rank-17 runs stopped because plain Levenberg--Marquardt stalls. With geodesic acceleration, all nine fresh starts keep falling while the factors grow, most along error ≈ 0.17 · s⁻², where s is the largest term norm. Followed in 128-bit arithmetic, this law holds from s = 9·10² to 9·10⁵, down to error 2·10⁻¹³. Nine terms stay bounded, and four pairs of nearly parallel terms grow and cancel; each pair tends to a tangent tensor u′⊗v⊗w + u⊗v′⊗w + u⊗v⊗w′. The limit is exact and rational (Proposition 5.1), so the real border rank of ×₇ is at most 17, against 14 over ℂ. At rank 16 the error stays above 0.2, so 17 is probably the exact value; that is not proved.
+
+\textbf{Proposition 5.1.} The real border rank of ×₇ is at most 17. In the basis e₁, \ldots, e₇ of imaginary octonion units,
+
+×₇ = 2 e₁⊗e₂⊗e₃ + ⅛ Σᵢ σᵢ⊗σᵢ′⊗σᵢ″ + W₁ + W₂ + W₃ + W₄,
+
+where the eight triples of sign vectors (entries ±1 in coordinates 1 to 7) and the four tangent tensors W = u′⊗v⊗w + u⊗v′⊗w + u⊗v⊗w′ are listed below. Each W is the limit of the two rank-one terms (1/ε){[}(u + εu′)⊗(v + εv′)⊗(w + εw′) − u⊗v⊗w{]}, so 9 + 2·4 = 17 real terms converge to ×₇. \emph{Proof.} The identity is checked exactly over ℚ by a verifier that rebuilds the octonions from the Cayley--Dickson construction (\texttt{border14/\allowbreak{}b14\_\allowbreak{}verify\_\allowbreak{}real.py}); the negative control fails, and the certificate of Theorem 2 passes. ∎
+
+\begin{itemize}
+\tightlist
+\item
+  σ₁ = +−−−−−−, σ₁′ = −+−−+−+, σ₁″ = ++−−−++
+\item
+  σ₂ = −−−++−−, σ₂′ = −−+−++−, σ₂″ = −+−++++
+\item
+  σ₃ = +−+−++−, σ₃′ = −++−−++, σ₃″ = −−−+−+−
+\item
+  σ₄ = −−++−+−, σ₄′ = −−−−−−−, σ₄″ = +−−−++−
+\item
+  σ₅ = +−−++++, σ₅′ = +−+−+−+, σ₅″ = −−+−−++
+\item
+  σ₆ = −−+−+−+, σ₆′ = −−−++++, σ₆″ = +−−+−−+
+\item
+  σ₇ = +−++−−+, σ₇′ = +−−−−++, σ₇″ = ++++−+−
+\item
+  σ₈ = −−−−−++, σ₈′ = ++−−++−, σ₈″ = +−+++++
+\item
+  W₁: u = e₄, v = e₅, w = −e₇; u′ = −2e₂, v′ = 2e₃, w′ = 2e₁
+\item
+  W₂: u = −e₇, v = e₁, w = −e₄; u′ = −2e₅, v′ = 2e₃, w′ = 2e₆
+\item
+  W₃: u = −e₃, v = −e₇, w = e₅; u′ = 2e₂, v′ = −2e₆, w′ = −2e₄
+\item
+  W₄: u = e₅, v = −e₄, w = e₂; u′ = 2e₆, v′ = 2e₇, w′ = 2e₁
+\end{itemize}
+
+\textbf{Remark 5.2.} The formula has a simple structure. In the Cayley--Dickson basis, eᵢeⱼ = ±eₖ with k = i⊕j for i ≠ j (⊕ is the XOR of the binary labels 1--7), so ×₇ is supported on the 42 entries (i, j, i⊕j). The eight sign changes D(y), y ∈ GF(2)³, which multiply eᵢ by (−1)\textsuperscript{y·i}, fix ×₇, and averaging a tensor over them keeps exactly these 42 entries. The eight sign-vector terms of Proposition 5.1 are one orbit: ⅛ Σᵢ σᵢ⊗σᵢ′⊗σᵢ″ = −⅛ Σ D(y)α⊗D(y)𝟙⊗D(y)γ, summed over y, with α = ++−−+−+, γ = −+++−−+ and 𝟙 = +++++++ (so the σᵢ′ run through words of the {[}7,4{]} Hamming code). Their sum is therefore −αᵢγₖ on the support of ×₇, which agrees with ×₇ at 29 of the 42 entries. The term 2e₁⊗e₂⊗e₃ corrects the entry (1, 2, 3), and each tangent tensor corrects three more: the support entries one index away from a non-collinear triple, (4, 5, 7) for W₁. Among all constructions of this kind (one averaged rank-one tensor, plus corrections at single entries and at such triples), 17 is optimal over ℝ, where this formula is the only optimum up to symmetry, and also over ℂ; so this mechanism does not explain border\textsubscript{ℂ}(×₇) = 14. The checks are in \texttt{border14/\allowbreak{}b14\_\allowbreak{}real17\_\allowbreak{}symmetry.py} and \texttt{border14/\allowbreak{}b14\_\allowbreak{}averaging\_\allowbreak{}ansatz.py}.
+
+\textbf{Remark 5.3 (decomposable terms).} For sums of decomposable 3-forms the two real forms differ. In the Cayley--Dickson basis of the verifiers, the compact form is φ = e₁₂₃ + e₁₄₅ − e₁₆₇ + e₂₄₆ + e₂₅₇ + e₃₄₇ − e₃₅₆. It is a sum of five real decomposable 3-forms, and not of four, even as a limit. Not four: the six covectors of two of the terms have a common kernel vector v ≠ 0, so ι\textsubscript{v}φ would be a sum of two decomposable 2-forms, of rank at most 4. But ι\textsubscript{v}φ = ⟨v × ·, ·⟩ has rank 6 for every real v ≠ 0, and a limit keeps the bound. Five: φ = e₁₂₃ + Σᵢ eᵢ ∧ ωᵢ, with ω₁ = e₄₅ − e₆₇, ω₂ = e₄₆ + e₅₇ and ω₃ = e₄₇ − e₅₆. Put η = e₄₅ + e₆₇. Then each D(a) = a·ω + \textbar a\textbar η is decomposable. With a = (1,0,0), (0,1,0), (0,0,1), (−2,−2,−1) and u = (3,−1,−1)/4, (−1,3,−1)/4, (−1,−1,7)/8, −(1,1,1)/8 one gets Σᵢ eᵢ ∧ ωᵢ = Σₖ uₖ ∧ D(aₖ) (checked exactly, \texttt{fermions/\allowbreak{}fe\_\allowbreak{}slater5\_\allowbreak{}formula.py}). Over ℂ four terms suffice, and numerically so for the split form over ℝ.
+
+\textbf{Proposition 5.4} (computer-assisted, exact). For the split form, 14 ≤ border\textsubscript{ℝ}(φ′) ≤ 15.
+
+\emph{Proof.} The lower bound is border\textsubscript{ℂ} = 14 (Theorem 3). After the torus element F of G₂ that fixes z, x₁ and y₁, multiplies x₂ and y₃ by i, and multiplies x₃ and y₂ by −i (checked exactly to fix the tensor, border14/b14\_split\_transport.py), the decomposition of Theorem 3 becomes real for φ′, except for the two terms built from d, which become a complex-conjugate pair. That pair is a binary cubic with three real roots, so it costs three real terms: 15 real terms over ℚ(\ensuremath{\sqrt{3}}) in all, checked exactly by \texttt{border14/\allowbreak{}b14\_\allowbreak{}split\_\allowbreak{}verify\_\allowbreak{}real.py}. ∎ Numerically border\textsubscript{ℝ}(φ′) = 14, while for the compact form the searches fail at rank 16; neither value is proved.
+
+\section{Numerical evidence}
+
+Everything in this section is numerical evidence, not proof. The solver is Levenberg--Marquardt with random restarts and a ridge term that decays to 0. It recovers the known ranks exactly: ℂ = 3, ℍ = 8 and ×₃ = 5, each with a clear failure one rank below.
+
+\textbf{×₇ has rank 18.}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Best relative residual
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Largest factor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+19--22 & 10⁻¹⁴ to 10⁻¹⁶ (16 of 16 restarts) & about 1.5 & exact \\
+18 & 5.7·10⁻¹⁶ after refinement & 1.8 & exact, factors bounded \\
+17 & falls like 0.17 · s⁻² in the largest term norm s (2·10⁻¹³ at s = 9·10⁵) & unbounded & border only, not with bounded factors \\
+16 & 0.15 & --- & fails \\
+\end{longtable}
+}
+
+\textbf{The rank-18 solutions are degenerate but real.}
+
+\begin{itemize}
+\item
+  \emph{Degenerate.} The Jacobian has rank 320, and the solution set has about 22 dimensions beyond rescaling. Only 14 of them come from G₂.
+\item
+  \emph{Sparse.} Moving along the solution set gives an exact decomposition with 157 of its 378 entries equal to 0.
+\item
+  \emph{Rigid.} After snapping a few entries, the remaining 169 entries fall into 113 classes equal up to sign, and the tied system has no freedom left. Gauss--Newton on it (343 equations, 113 unknowns) converges quadratically to residual 10⁻²²⁰.
+\item
+  \emph{Not simple numbers.} The 113 values are not algebraic of degree ≤ 12 with coefficients ≤ 10⁸, so this point is not a practical exact certificate.
+
+  Several families. Random starts land on families of different size: beyond rescaling and G₂ they have 10, 8, 7, 5 or 4 free parameters (Jacobian rank 318 to 324). The statements above describe the common ones, with 8 parameters, where the entries have algebraic degree above 100. On the rarest one, with 4 parameters, the solutions are given by rational formulas in the parameters, and Theorem 2 uses one of them.
+\item
+  \emph{No small-integer decomposition at rank 24 or below.} A flip-graph walk (Kauers--Moosbauer 2023) reaches exact integer rank 28. A rational spanning-set search finds ℍ at its optimal rank 8, but nothing for ×₇ at ranks 18--24, including orbit-symmetric versions.
+\end{itemize}
+
+\textbf{Ranks of restrictions T\textbar{}\textsubscript{W}} (first arguments in a k-dimensional W):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+k
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Numerical rank
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Substitution bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Comment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 10 & 10 & exact (Theorem 1) \\
+3 & 11 for some W & 11 & tight \\
+4 & 13 on every G₂-orbit & 12 & first gap; the coassociative orbit looks like border rank 12, rank 13 \\
+5 & 15 (random W) & 13 & gap 2 \\
+7 & 18 & 15 & gap 3 \\
+\end{longtable}
+}
+
+\textbf{Octonions at rank 24: not found.}
+
+\begin{itemize}
+\tightlist
+\item
+  Plain restarts stall at 3.5·10⁻⁵.
+\item
+  Orbit-symmetric searches (orders 2, 3 and 6, the latter two square systems) stall at 5.6·10⁻⁵ to 3·10⁻⁴.
+\item
+  Deflation from exact rank-25 solutions makes the factors diverge.
+\end{itemize}
+
+This is the border-rank signature, and an earlier version concluded from it that R(𝕆) = 25 was likely. That was wrong. Marszałek\textquotesingle s 24-term decomposition (Section 1), checked independently, gives R(𝕆) ≤ 24. It is a singular point of the parametrization (Jacobian rank 494 of 512), the kind of point a random-start search tends to miss. The same signature at ranks 16 and 17 for ×₇ is therefore weaker evidence than it looked. We ran the same kind of search on ×₇: decompositions invariant under a subgroup Z₂, Z₃ or S₃ of G₂, over all orbit shapes. The code recovers the 24-term decomposition of 𝕆 (7 of 30 starts) and finds invariant 19-term decompositions of ×₇, but none at 18 or 17 terms in 16 starts per shape; under S₃ the best error at 17 terms is 0.15, so that structure does not carry over. Six groups that also permute the three tensor factors, with or without an element of G₂, gave none at 17 terms either (10 starts per shape; one of them finds 19-term decompositions). Groups of order 7 and 21 were not tried (realrank/rr\_symansatz.py, rr\_symansatz2.py).
+
+\section{The exceptional-dimension pattern}
+
+The cheap lower bound (substitution plus Ja\textquotesingle Ja\textquotesingle\textquotesingle s pencil rank) is exact for every non-exceptional case, and falls short only at the two exceptional objects.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Map & Cheap lower bound & Rank & Status of the rank & Gap \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ℂ multiplication & 3 & 3 & proved & 0 \\
+ℍ multiplication & 8 & 8 & proved & 0 \\
+3D cross product & 5 & 5 & proved & 0 \\
+7D cross product & 15 & 18 & numerical; proved ≤ 18 & 3 \\
+𝕆 multiplication & 18 & ≤ 24 & open; proved 18 to 24 & ≤ 6 \\
+\end{longtable}
+}
+
+In the smaller cases, every step of the substitution chain is tight. In dimension 7, the chain is tight only down to 3-planes. At 4-planes the true rank (13) first exceeds what substitution can certify (12).
+
+So the extra cost appears exactly where the algebra becomes exceptional: the 7D cross product fails the Jacobi identity, and 𝕆 is not associative.
+
+\textbf{Caveat.} The gaps are numerical. Turning the pattern into a theorem needs R(×₇) ≥ 16 or R(𝕆) ≥ 19. Either would prove that complexity jumps at the exceptional dimension, beyond what the methods exact in lower dimensions can see.
+
+\textbf{The two are linked.} R(𝕆) ≥ R(×₇) + 2. So R(×₇) ≥ 17 would give R(𝕆) ≥ 19, and R(×₇) = 18 would give R(𝕆) ≥ 20. Proof. For a unit octonion u, the Moufang identity (ux)(yu) = u(xy)u shows that x ↦ ux, y ↦ yu, z ↦ uzu is a symmetry of the multiplication tensor by orthogonal maps. It carries the hyperplane x ⊥ 1 to x ⊥ u, so all restrictions of the first factor to a hyperplane are isomorphic. By the substitution lemma, R(𝕆) ≥ 1 + R(T₁), where T₁ is the multiplication restricted to x ∈ Im 𝕆. For an imaginary unit u we have (uxu⁻¹)(uy) = u(xy), and x ↦ uxu⁻¹ preserves Im 𝕆. Every unit octonion is a product vu of two imaginary units, so these symmetries of T₁ carry the hyperplane y ⊥ 1 to every hyperplane, and R(T₁) ≥ 1 + R(T₂), where T₂ is the multiplication restricted to Im 𝕆 × Im 𝕆. For imaginary x and y the imaginary part of xy is x × y, so projecting the third factor gives R(T₂) ≥ R(×₇). ∎ With Theorem 1 this gives only R(𝕆) ≥ 17, below Jain\textquotesingle s bound.
+
+\section{Open problems}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Is R(×₇) = 18?} The upper bound is Theorem 2. Ranks 16 and 17 are excluded only numerically, and only for decompositions with bounded factors: at rank 17 the error tends to zero as the factors grow (Proposition 5.1). The proved lower bound is 15. Over ℂ the rank is at most 17 (Proposition 4.1), so a proof of R(×₇) = 18 must use the real field, as Theorem 1 does. By the inequality R(𝕆) ≥ R(×₇) + 2 of Section 7, a proof of R(×₇) ≥ 17 would also give R(𝕆) ≥ 19.
+
+  \textbf{A complex statement that would give R(×₇) = 18 (conjecture, numerical evidence only).} Every 17-term decomposition of ×₇ over ℂ has a null point x (nonzero x ∈ V ⊗ ℂ with q(x) = 0) at which at least 8 of the 17 first-factor forms a\textsubscript{s} vanish. It implies R(×₇) ≥ 18. A real 17-term decomposition is also a complex one. Its null point x is not real, so Re x and Im x span a real 2-plane, and the real forms that vanish at x vanish on that plane. Restricting the first factor to the plane would write a pencil of real rank 10 (Section 3) with at most 17 − 8 = 9 terms. In the 76 decompositions examined, at least 9 forms vanished at some null point every time: 60 real decompositions of the split form, the published decomposition of Pullagurla, and 15 complex ones from random starts. The sample is small and no proof is known. A further search on 8 Dec 2026, about 2,600 starts of six kinds, again found no real decomposition of ×₇ at rank 17. Interval certificates of the kind used for rank 19 do not apply at rank 18 or at the split rank 17: the Jacobian of the decomposition map is rank-deficient at every decomposition found (rank 321 of 343 at rank 18).
+\item
+  \textbf{The 4-plane lemma (conjecture).} For every 4-dimensional W ⊆ V, the restriction T\textbar{}\textsubscript{W} of ×₇ has real rank ≥ 13. By the substitution lemma it implies \textbf{R(×₇) ≥ 16}.
+
+  \textbf{Reductions and a sharper form (8 Dec 2026).} Proved: R(T\textbar{}\textsubscript{W}) ≥ 12 for every W, and it is enough to prove the lemma for generic W. A complex statement would suffice: for generic W, every 12-term decomposition of T\textbar{}\textsubscript{W} over ℂ has either a first-factor form a\textsubscript{s} that is null for the invariant quadratic form, or a null point x ∈ W ⊗ ℂ at which at least 6 of the forms a\textsubscript{s} vanish. Neither can happen in a real decomposition. A real form is not null. Real forms that vanish at x vanish on the real 2-plane spanned by Re x and Im x, and that would write a pencil of real rank 10 (Section 3) with at most 6 terms. The statement held in all 224 complex decompositions examined; it is not proved. The split form supports the role of definiteness. On 4-planes where its invariant form is indefinite, real 12-term decompositions of the restriction were found in about half of the starts (76 of 144, over the three indefinite signatures). On definite 4-planes none was found in 176 starts.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Evidence.} It holds numerically on every G₂-orbit of 4-planes. These orbits are parametrized by φ on the complementary 3-plane, a value in {[}0, 1{]}. At the orbit φ = 0 the value 13 is also an upper bound with proof. T is cyclically symmetric, so a term whose vector c is orthogonal to W vanishes on T\textbar{}\textsubscript{W}. In the decomposition of Theorem 2, five of the vectors c (rows 4, 7, 8, 9, 10) lie in span(e₂, e₃, e₄), so on W = span(e₁, e₅, e₆, e₇) only 13 terms remain. If the lemma holds, it is sharp on that orbit.
+  \item
+    \emph{Why standard tools stop at 12.} Every substitution chain for a 4 × 7 × 7 tensor ends at a pencil and gives at most 12. Koszul flattenings give about 9.
+  \item
+    \emph{The coassociative orbit.} There, rank 12 is approached only with diverging factors, so border-rank methods cannot work. Its complex rank is about 11, so a proof must use the real field (Appendix A).
+  \item
+    \emph{Its structure.} T\textbar{}\textsubscript{W} = X + Y splits into two quaternion-type blocks of rank 8 that share the first factor.
+  \item
+    \emph{A possible route.} An equality-case argument: in a 12-term decomposition, many choices of 4 killed terms would each leave an optimal rank-8 decomposition of X or of Y. Rigidity of those optimal decompositions could make the constraints incompatible. Appendix A found that these decompositions are not rigid, so the route fails as stated.
+  \end{itemize}
+\item
+  \textbf{The 5-plane level.} R(T\textbar{}\textsubscript{W}) ≥ 14 for every 5-plane would also give 16. Numerically R(T\textbar{}\textsubscript{W}) = 15 for random W, which would give 17. G₂ is transitive on 2-planes, hence on 5-planes, so R(T\textbar{}\textsubscript{W}) is the same for every 5-plane W. The decomposition of Theorem 2 gives R(T\textbar{}\textsubscript{W}) ≤ 15 with proof: three of its vectors a (rows 4, 7, 9) lie in a 2-plane. So this level is about the rank of one 5 × 7 × 7 tensor, which is 13, 14 or 15. The value 14 would give R(×₇) ≥ 16. The value 15 would give R(×₇) ≥ 17 and, by the inequality of Section 7, R(𝕆) ≥ 19.
+\item
+  \textbf{The split form and the complex rank.} The split form has rank at most 17 (Proposition 4.1) and ×₇ at most 18: is R(×₇) larger than R(φ′)? Over ℂ the gap is 14 ≤ R\textsubscript{ℂ}(×₇) ≤ 17. Over ℝ the border ranks may already differ: 14 ≤ border\textsubscript{ℝ}(φ′) ≤ 15 (Proposition 5.4) against border\textsubscript{ℝ}(×₇) ≤ 17 (Proposition 5.1), numerically 14 and 17, neither proved. For φ′ the evidence is real rank-14 approximations whose relative residual is about 0.35 · size\textsuperscript{−1/7}, at sizes up to 5 · 10¹⁴. In a G₂-adapted frame they look like torus limits, along the flag of a null vector, of border decompositions with one order of cancellation. No exact real decomposition has come out of them: they leave undetermined the coordinates that carry φ′. Theorem 3\textquotesingle s construction has no real version either. Its leading cluster of five terms is never real under a real structure that commutes with its symmetry (exact check: \texttt{border14/\allowbreak{}b14\_\allowbreak{}split\_\allowbreak{}cluster.py}). The two forms already differ for decomposable 3-forms (Remark 5.3).
+\item
+  \textbf{What is R(𝕆)?} Any lower bound above 18 would show the octonions break the ℂ, ℍ trend. It is not 25: Marszałek (Dec 2026) gives a certified real decomposition with 24 terms, checked independently (Section 1), so 18 ≤ R(𝕆) ≤ 24. The companion paper treats this question; its route through shared-factor tensors gives only 18. It also proves 16 ≤ border\textsubscript{ℂ}(𝕆) ≤ 18. So complex border rank cannot give R(𝕆) ≥ 19, and the exact value of border\textsubscript{ℂ}(𝕆) is open.
+\item
+  \textbf{A conceptual reason for border\textsubscript{ℂ}(×₇) = 14.} Theorem 3 settles the value with a decomposition found by numerical search and exact elimination (Section 5). Section 5 describes its limit: the terms collapse onto a null plane of G₂, φ is the one direction by which a W-type dependency opens, and the limit space meets the tests (210) and (120) with no slack. Section 5 also proves the lower bound by hand, which explains why 13 fails, and shows that the decomposition degenerates to the configuration that is one dimension too big at 13. Still open is a construction from the structure of G₂. Also open is whether ×₇ is wild, that is, whether no scheme of length 14 spans φ; its smoothable rank is between 14 and 17.
+\end{enumerate}
+
+\section{Reproducibility}
+
+The certificates and the stand-alone verifiers that prove the theorems are published as ancillary files with this paper (folder paperA-cross7; its README lists one command per statement, and each Python verifier uses only the standard library). The search scripts and logs named below are not in the ancillary files; they are available from the author on request.
+
+The real-rank experiments of 8 Dec 2026 quoted in Sections 1, 6 and 8 are in realrank/: the index is realrank/README.md (Parts 1 to 21) and the one-page summary is realrank/STATUS.md.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+cross7\_rank18/cross7\_rank18\_rational.json, verify\_rank18\_rational.py, crosscheck\_rational.py, family18.py, prove\_family18.sage, test\_family18.py, README.md; the first certificate cross7\_rank18\_certificate.json with verify\_rank18.py & Theorem 2: the rational rank-18 certificate (18 integer terms), the standard-library verifier (python3 verify\_rank18\_rational.py cross7\_rank18\_rational.json, under a second), a second check with NumPy, the four-parameter family with its symbolic proof (Sage) and its exact test, and the scripts that found it; the first certificate, over a number field of degree 8, with its verifier \\
+cross7\_rank18/cross7split\_rank18\_rational.json, verify\_split\_rank18.py, crosscheck\_split.py, split18.py, restrictions\_from\_certificate.py, check\_octonion\_identities.py & The split form (Section 4): the rational rank-18 certificate, its standard-library verifier (python3 verify\_split\_rank18.py cross7split\_rank18\_rational.json, under a second), and a check against a Cayley--Dickson construction of the split octonions; the restriction bounds of Section 8; the octonion identities used for R(𝕆) ≥ R(×₇) + 2 (Section 7), checked on random integer inputs \\
+\texttt{border14/\allowbreak{}data/\allowbreak{}s17/\allowbreak{}cert\_\allowbreak{}split\_\allowbreak{}rank17\_\allowbreak{}rational.json,\ split\_\allowbreak{}rank17\_\allowbreak{}rational\_\allowbreak{}weight.json,\ border14/\allowbreak{}b14\_\allowbreak{}s17\_\allowbreak{}verify.py,\ b14\_\allowbreak{}s17\_\allowbreak{}controls.py,\ b14\_\allowbreak{}s17\_\allowbreak{}*.py} & Proposition 4.1: the rational rank-17 certificate of the split form in the split-octonion and weight bases, the independent verifier (python3 -I border14/b14\_s17\_verify.py border14/data/s17/cert\_split\_rank17\_rational.json) with its negative controls, and the scripts of the search (border14/README.md, section 20.3) \\
+\texttt{certificate\_\allowbreak{}cross7\_\allowbreak{}r19.json} (1.8 MB) & Data of the rank-19 certificate (Section 4): the dyadic point, the free-coordinate list, the approximate inverse Y \\
+\texttt{verify\_\allowbreak{}certificate.py} & independent checker in pure integer arithmetic (1.5 s); prints \texttt{VERIFIED} \\
+\texttt{certify19.py} & builds the certificate from a numerical rank-19 solution \\
+\texttt{cplib.py} & Cayley--Dickson structure tensors and the Levenberg--Marquardt solver \\
+\texttt{pencil\_\allowbreak{}check.py}, \texttt{restrict\_\allowbreak{}ranks.py}, \texttt{family4.py}, \texttt{coassoc\_\allowbreak{}probe.py} & pencil and restriction ranks (Sections 3, 5 and 8) \\
+\texttt{scan.py}, \texttt{refine.py}, \texttt{analyze18.py}, \texttt{sparsify2.py}, \texttt{tie\_\allowbreak{}snap.py}, \texttt{hiprec200.py} & the rank-18 evidence (Section 6) \\
+\texttt{inv\_\allowbreak{}oct.py}, \texttt{deflate\_\allowbreak{}oct.py} & octonion searches at rank 24 \\
+\texttt{flip3.py}, \texttt{spanset.py}, \texttt{spanset\_\allowbreak{}sym.py}, \texttt{orbit21.py} & exact integer and rational searches \\
+\texttt{degen/\allowbreak{}tensors.py}, \texttt{core.py}, \texttt{degen.py}, \texttt{degen\_\allowbreak{}verify.py}, \texttt{flatten.py}; \texttt{degen/\allowbreak{}certificates/\allowbreak{}cross7\_\allowbreak{}border15\_\allowbreak{}certificate.json} (10 kB) & The earlier bound border\textsubscript{ℂ}(×₇) ≤ 15 and the general toolkit: exact tensors in torus weight bases (the cross product over ℚ(i)), the gauge-fixed search, the certificate builder and a verifier that rebuilds the tensor from its definition (\texttt{python3\ degen/\allowbreak{}degen\_\allowbreak{}verify.py\ degen/\allowbreak{}certificates/\allowbreak{}cross7\_\allowbreak{}border15\_\allowbreak{}certificate.json}, a few seconds); the lower bound from Koszul flattenings (\texttt{python\ degen/\allowbreak{}flatten.py\ cross7}, which also returns the known 14 for the octonions and 15 for 3 × 3 matrix multiplication). Logs in \texttt{degen/\allowbreak{}certificates/\allowbreak{}} and \texttt{runs/\allowbreak{}cross7-border-20261130-1945/\allowbreak{}}. \\
+\texttt{exact7/\allowbreak{}}: \texttt{x7\_\allowbreak{}setup.sage}, \texttt{x7\_\allowbreak{}lib.sage}, \texttt{x7\_\allowbreak{}engine.sage}, \texttt{x7\_\allowbreak{}run.sage}, \texttt{x7\_\allowbreak{}bruteforce.sage}, \texttt{x7\_\allowbreak{}independent.sage}, \texttt{x7\_\allowbreak{}triples\_\allowbreak{}modp.sage}, \texttt{x7\_\allowbreak{}triples2\_\allowbreak{}modp.sage}; logs in \texttt{exact7/\allowbreak{}logs/\allowbreak{}} & Theorem 3, lower bound: the weight basis and the Borel subalgebra of 𝔤₂, the exact enumeration of the Borel-stable candidates with parameters and the (210)/(120) tests (\texttt{../\allowbreak{}bap/\allowbreak{}run\_\allowbreak{}sage.sh\ x7\_\allowbreak{}run.sage\ 13\ 0\ 1} in \texttt{exact7/\allowbreak{}}, about 1 s; r = 14 takes about 2 min), the two finite-field checks, and the surveys at r = 14. \texttt{exact7/\allowbreak{}README.md} is the index. Also the proof by hand of the lower bound (WHY13.md, FORCING.md) with its machine check (x7\_forcing\_check.sage, x7\_lemmaC.sage, x7\_lemmaD\_special.sage), and the degeneration of Theorem 3\textquotesingle s decomposition at r = 14 (WHY14.md, x7\_why14.sage). \\
+\texttt{border14/\allowbreak{}} (index: \texttt{border14/\allowbreak{}README.md}); \texttt{border14/\allowbreak{}data/\allowbreak{}cert\_\allowbreak{}klaurent\_\allowbreak{}rank14\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}m4.json}, \texttt{border14/\allowbreak{}b14\_\allowbreak{}verify\_\allowbreak{}nf.py} & Theorem 3, upper bound: the 14-term certificate over ℚ(i, \ensuremath{\sqrt{3}}) and its pure-Python verifier, which rebuilds ×₇ from the Cayley--Dickson octonions (\texttt{python3\ -I\ border14/\allowbreak{}b14\_\allowbreak{}verify\_\allowbreak{}nf.py\ border14/\allowbreak{}data/\allowbreak{}cert\_\allowbreak{}klaurent\_\allowbreak{}rank14\_\allowbreak{}1\_\allowbreak{}1\_\allowbreak{}m4.json}, under a second); a second certificate and negative controls; the symmetric valley, its canonical frame, the exact two-step system, the sparsification and the exact family that produced the vectors (README section 16); the earlier numerical rank-14 valleys (README sections 1--15). \\
+\end{longtable}
+}
+
+To check Theorem 2, run \texttt{python3\ verify\_\allowbreak{}rank18\_\allowbreak{}rational.py\ cross7\_\allowbreak{}rank18\_\allowbreak{}rational.json} in the folder cross7\_rank18/. The rank-19 certificate of Section 4 is checked by python3 verify\_certificate.py in the main folder.
+
+\appendix
+
+\section{Routes to R(×₇) ≥ 16 that were tested and closed}
+
+None of the four routes below proves R(×₇) ≥ 16. Together they show that a proof must use the real field and cannot lean on rigidity. All ranks are numerical.
+
+\textbf{From 4-planes on, the real rank exceeds the complex rank.} Over ℂ the cheap bound falls even further short of the rank.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Restriction of ×₇ & Cheap bound over ℂ & Complex rank & Real rank \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3-plane & 9 & 11 & 11 \\
+4-plane, coassociative & 10 & 11 & 13 \\
+4-plane, random & 10 & 12 & 13 \\
+5-plane, random & 11 & 13 & 15 \\
+all of ×₇ & 13 & 17 & 18 \\
+\end{longtable}
+}
+
+At the coassociative orbit, 12-term decompositions exist over ℂ. So the 4-plane lemma is a statement about the real numbers.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Substitution in any mix of factors.} Chains that end at a pencil give 15, whether every cut is in the first factor (5 + 10) or the cuts are mixed (5 + 1 + 1 + 8). Pencils are the only leaves with an exact rank formula.
+\item
+  \textbf{Complex border rank.} border\textsubscript{ℂ}(×₇) = 14 (Theorem 3, Section 5). So no lower bound on complex border rank, border apolarity included, can exceed 14. Koszul flattenings give 13 and border apolarity gives 14.
+\item
+  \textbf{Rigidity.} Optimal decompositions come in large families: 42 dimensions against at most 20 of symmetry for the pencil, and 24 against at most 6 for the quaternion block X. Only ×₃ is rigid (8 dimensions, all from symmetry). This rules out the equality-case route of Section 8 as stated.
+\item
+  \textbf{Certified real algebraic geometry.} At the coassociative orbit, a proof must show that a positive-dimensional complex variety of 12-term decompositions has no real points. A Positivstellensatz certificate there has about 192 variables and 196 cubic equations, and a degree-6 Gram matrix about 1.2·10⁶ rows. That is out of reach without a structural reduction first.
+\end{enumerate}
+
+\textbf{What a proof needs.} A real-field lower bound beyond substitution, for tensors whose complex rank is smaller. Ja\textquotesingle Ja\textquotesingle\textquotesingle s δ does this for pencils only. At the coassociative orbit, T\textbar{}\textsubscript{P} = X ⊕\textsubscript{A} Y with R(X) = R(Y) = 8, and the 4-plane lemma says that sharing the first factor saves at most 3 of the 16 terms.
+
+\section*{Use of AI}
+\addcontentsline{toc}{section}{Use of AI}
+
+This paper was produced by the author working with Claude (Anthropic; the models Claude Opus 5.5 and Claude Fable 5.2), an AI system. Claude wrote the code, ran the searches, found the decompositions, and drafted the proofs and the text; the author directed the work and is responsible for its content. Every statement labelled as a theorem or proposition rests either on a proof written out in the text or on an exact certificate that a short stand-alone program in the ancillary files checks. Statements labelled as numerical are evidence, not theorems.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+Bibliographic details were checked on 6 Dec 2026 against Crossref, arXiv and the publishers\textquotesingle{} pages. Jain and Example 11 of Wu\textquotesingle s thesis were also read for content. Smirnov (2013) was checked on 7 Dec 2026 against Crossref and mathnet.ru; its Table 4 was transcribed and checked exactly (border14/b14\_smirnov323.py), and Landsberg--Michałek attribute the bound 20 for 3 × 3 matrices to it (arXiv:1601.08229, Remark 6.4). Still unchecked: the Howell--Lafon report (only later citations of it were found), and the two statements attributed to Lovitz (only the abstract was read).
+
+\begin{itemize}
+\tightlist
+\item
+  H. Jain, \href{https://arxiv.org/abs/2608.16649}{Bounds on the real tensor rank of octonion multiplication}, arXiv:2608.16649 (Aug 2026).
+\item
+  J. Ja\textquotesingle Ja\textquotesingle, Optimal evaluation of pairs of bilinear forms, SIAM J. Comput. 8 (1979) 443--462.
+\item
+  J. M. Landsberg, M. Michałek, Abelian tensors, J. Math. Pures Appl. 108 (2017) 333--371 (the substitution method).
+\item
+  J. M. Landsberg, G. Ottaviani, \href{https://doi.org/10.4086/toc.2015.v011a011}{New lower bounds for the border rank of matrix multiplication}, Theory of Computing 11 (2015) 285--298 (Koszul flattenings).
+\item
+  T. D. Howell, J.-C. Lafon, The complexity of the quaternion product, Cornell University technical report TR 75-245 (1975).
+\item
+  H. F. de Groote, Lectures on the Complexity of Bilinear Problems, Lecture Notes in Computer Science 245, Springer (1987).
+\item
+  C. M. Fiduccia, Y. Zalcstein, Algebras having linear multiplicative complexities, J. ACM 24 (1977) 311--331.
+\item
+  R. Harvey, H. B. Lawson, Calibrated geometries, Acta Math. 148 (1982) 47--157.
+\item
+  R. L. Bryant, Some remarks on G₂-structures, Proceedings of Gökova Geometry-Topology Conference 2005, Gökova Geometry/Topology Conference (GGT), Gökova (2006) 75--109; arXiv:math/0305124.
+\item
+  J. M. Ortega, W. C. Rheinboldt, Iterative Solution of Nonlinear Equations in Several Variables, Academic Press (1970).
+\item
+  M. Kauers, J. Moosbauer, Flip graphs for matrix multiplication, Proc. ISSAC 2023, ACM (2023) 381--388.
+\item
+  A. V. Smirnov, \href{https://mathnet.ru/eng/zvmmf9955}{The bilinear complexity and practical algorithms for matrix multiplication}, Zh. Vychisl. Mat. Mat. Fiz. 53 (2013) 1970--1984; Comput. Math. Math. Phys. 53 (2013) 1781--1795.
+\item
+  W. Buczyńska, J. Buczyński, \href{https://arxiv.org/abs/1910.01944}{Apolarity, border rank and multigraded Hilbert scheme}, arXiv:1910.01944; Duke Math. J. 170 (2021) 3659--3702.
+\item
+  A. Conner, A. Harper, J. M. Landsberg, \href{https://arxiv.org/abs/1911.07981}{New lower bounds for matrix multiplication and the 3x3 determinant}, arXiv:1911.07981 (2019); Forum Math. Pi 11 (2023) e17.
+\item
+  A. Conner, \href{https://github.com/adconner/bapolar}{bapolar}, software for border apolarity (GitHub, accessed Nov 2026).
+\item
+  D. Wu, \href{https://people.tamu.edu/~jml/Complexity_of_GL_V__tensors.pdf}{Complexity of GL(V)-invariant tensors}, PhD thesis, Texas A\&M University (Aug 2026).
+\item
+  B. Lovitz, \href{https://arxiv.org/abs/2610.08504}{Explicit tensors beyond the linear flattening barrier}, arXiv:2610.08504 (Oct 2026; not refereed).
+\item
+  T. Sumi, M. Miyazaki, T. Sakata, \href{https://arxiv.org/abs/0808.1167}{Rank of 3-tensors with 2 slices and Kronecker canonical forms}, Linear Algebra Appl. 431 (2009) 1858--1868.
+\item
+  E. Arrondo, A. Bernardi, P. Macias Marques, B. Mourrain, \href{https://arxiv.org/abs/1811.12725}{Skew-symmetric tensor decomposition}, arXiv:1811.12725; Commun. Contemp. Math. 23 (2021) 1950061.
+\item
+  A. R. Pullagurla, Tensor rank of the seven-dimensional cross product and of the split octonions, preprint, 25 Nov 2026, \href{https://doi.org/10.5281/zenodo.24530921}{doi:10.5281/zenodo.24530921} (not refereed).
+\item
+  A. Marszałek, Octonion multiplication has real tensor rank at most 24, machina-mundi catalogue, \href{https://github.com/hipotures/machina-mundi}{github.com/hipotures/machina-mundi} (2 Dec 2026, release v1.7.0, doi:10.5281/zenodo.24750948; certificate checked independently on 8 Dec 2026).
+\item
+  Companion paper: The octonion threshold and the complex border rank of octonion multiplication, preprint (Dec 2026).
+\item
+  S. Kobayashi, Transformation Groups in Differential Geometry, Springer (1972).
+\end{itemize}
+
+\end{document}
